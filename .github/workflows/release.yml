@@ -70,20 +70,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          exe="Watchbit-${NUMBER}-windows-amd64.exe"
-          sha=$(tr -d '\r' < dist-release/SHA256SUMS.txt | awk -v f="${exe}" '$2 == f || $2 == "*"f {print $1; exit}')
+          setup="Watchbit-${NUMBER}-windows-amd64-setup.exe"
+          sha=$(tr -d '\r' < dist-release/SHA256SUMS.txt | awk -v f="${setup}" '$2 == f || $2 == "*"f {print $1; exit}')
           cat > notes.md <<EOF
           ## Watchbit ${NUMBER}
 
           A resource monitor for Windows that remembers what slowed the computer down.
 
           ### Download
-          - **\`${exe}\`**: one file for Windows 10 and 11, without an installer.
-          - **\`Watchbit-${NUMBER}-windows-amd64.zip\`**: the same file, with the licences.
+          - **\`${setup}\`**: Windows 10 and 11 installer (no administrator rights needed, adds Start Menu shortcut and clean uninstaller).
+          - **\`Watchbit-${NUMBER}-windows-amd64.zip\`**: portable version, with the licences.
 
-          The file is not signed, so Windows may warn when you start it for the first time.
+          The files are not signed, so Windows may warn when you start them for the first time.
 
-          **SHA-256 (\`${exe}\`):** \`${sha}\`
+          **SHA-256 (\`${setup}\`):** \`${sha}\`
           EOF
           gh release create "v${NUMBER}" \
             --repo "$GITHUB_REPOSITORY" \

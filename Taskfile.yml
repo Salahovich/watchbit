@@ -34,6 +34,12 @@ tasks:
     cmds:
       - '{{.BIN_DIR}}/{{.APP_NAME}}.exe'
 
+  installer:
+    summary: Builds the Windows NSIS installer into bin/release (requires makensis)
+    deps: [build]
+    cmds:
+      - powershell -NoProfile -Command '$v = (Get-Content frontend/package.json | ConvertFrom-Json).version; New-Item -ItemType Directory -Force bin/zip, bin/release | Out-Null; Copy-Item bin/watchbit.exe bin/zip/watchbit.exe -Force; Copy-Item LICENSE bin/zip/LICENSE.txt -Force; Copy-Item internal/chip/modules/README.md bin/zip/PawnIO-modules.md -Force; Copy-Item internal/chip/modules/COPYING bin/zip/PawnIO-modules-LICENSE.txt -Force; Copy-Item frontend/node_modules/@fontsource-variable/dm-sans/LICENSE bin/zip/font-dm-sans-LICENSE.txt -Force; Copy-Item frontend/node_modules/@fontsource-variable/readex-pro/LICENSE bin/zip/font-readex-pro-LICENSE.txt -Force; makensis -V2 "-DPRODUCT_VERSION=$v" "-DSOURCE_DIR=$((Resolve-Path bin/zip).Path)" "-DOUT_FILE=$((Resolve-Path bin/release).Path)\Watchbit-$v-windows-amd64-setup.exe" build/windows/nsis/watchbit.nsi'
+
   icons:
     summary: Makes the icon of the program after a change of build/appicon.png
     cmds:

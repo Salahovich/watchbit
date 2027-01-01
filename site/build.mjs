@@ -17,7 +17,7 @@ function release(path) {
   const fallback = {
     url: `${REPOSITORY}/releases`,
     label: `Download for Windows`,
-    about: `Windows 10 and 11, 64-bit · v${pkg.version} · One file, no installer`,
+    about: `Windows 10 and 11, 64-bit · v${pkg.version} · Installer`,
     sum: '',
     version: pkg.version,
   }
@@ -25,7 +25,9 @@ function release(path) {
   try {
     const { tagName, publishedAt, assets = [] } = JSON.parse(readFileSync(path, 'utf8'))
     const version = /^v(\d+\.\d+\.\d+)$/.exec(tagName)?.[1]
-    const exe = assets.find((a) => /^Watchbit-.*-windows-amd64\.exe$/.test(a.name))
+    const exe =
+      assets.find((a) => /^Watchbit-.*-windows-amd64-setup\.exe$/.test(a.name)) ??
+      assets.find((a) => /^Watchbit-.*-windows-amd64\.exe$/.test(a.name))
     if (!version || !exe) return fallback
     const date = new Date(publishedAt).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })
     const mb = (exe.size / 1024 ** 2).toFixed(1)
@@ -33,7 +35,7 @@ function release(path) {
     return {
       url: `${REPOSITORY}/releases/download/v${version}/${exe.name}`,
       label: `Download Watchbit ${version}`,
-      about: `Windows 10 and 11, 64-bit · ${mb} MB · ${date}`,
+      about: `Windows 10 and 11, 64-bit · Installer · ${mb} MB · ${date}`,
       sum,
       version,
     }

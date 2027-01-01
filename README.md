@@ -6,7 +6,7 @@ A resource monitor for Windows that remembers. It shows what the computer is bus
 
 ![The overview, with a made-up computer](site/images/overview.png)
 
-It is one file without an installer. It is not signed, so Windows may warn at the first start.
+Available as a Windows installer (no administrator rights needed) or a portable zip. It is not signed, so Windows may warn at the first start.
 
 ## What it does
 
@@ -50,6 +50,7 @@ Requires Go 1.26, Node 24 and `wails3` 3.2.
 
 ```bash
 wails3 build          # bin/watchbit.exe
+wails3 task installer # Windows installer (requires NSIS)
 wails3 dev            # the app, reloading on changes
 npm run dev           # in frontend/: the interface with sample data in a browser
 go test ./...         # engine and structure

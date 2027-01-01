@@ -85,7 +85,7 @@ jobs:
         shell: bash
         run: |
           version=$(node -p "require('./frontend/package.json').version")
-          mkdir -p bin/release
+          mkdir -p bin/release bin/zip
           wails3 generate syso -arch amd64 \
             -icon build/windows/icon.ico \
             -manifest build/windows/wails.exe.manifest \
@@ -94,16 +94,20 @@ jobs:
           GOOS=windows GOARCH=amd64 CGO_ENABLED=0 \
             go build -tags production -trimpath -buildvcs=false \
             -ldflags="-w -s -H windowsgui" \
-            -o "bin/release/Watchbit-${version}-windows-amd64.exe" .
+            -o "bin/zip/watchbit.exe" .
           rm -f wails_windows_amd64.syso
-          mkdir -p bin/zip
-          cp "bin/release/Watchbit-${version}-windows-amd64.exe" bin/zip/watchbit.exe
           cp LICENSE bin/zip/LICENSE.txt
           cp internal/chip/modules/README.md bin/zip/PawnIO-modules.md
           cp internal/chip/modules/COPYING bin/zip/PawnIO-modules-LICENSE.txt
           for font in dm-sans readex-pro; do cp "frontend/node_modules/@fontsource-variable/$font/LICENSE" "bin/zip/font-$font-LICENSE.txt"; done
           powershell -NoProfile -Command "Compress-Archive -Path 'bin/zip/*' -DestinationPath \"bin/release/Watchbit-${version}-windows-amd64.zip\" -Force"
-          (cd bin/release && sha256sum "Watchbit-${version}-windows-amd64.exe" "Watchbit-${version}-windows-amd64.zip" > SHA256SUMS.txt)
+          makensis_bin=$(command -v makensis || echo "/c/Program Files (x86)/NSIS/makensis.exe")
+          "$makensis_bin" -V2 \
+            "-DPRODUCT_VERSION=${version}" \
+            "-DSOURCE_DIR=$(cygpath -w "$PWD/bin/zip")" \
+            "-DOUT_FILE=$(cygpath -w "$PWD/bin/release/Watchbit-${version}-windows-amd64-setup.exe")" \
+            build/windows/nsis/watchbit.nsi
+          (cd bin/release && sha256sum "Watchbit-${version}-windows-amd64-setup.exe" "Watchbit-${version}-windows-amd64.zip" > SHA256SUMS.txt)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
