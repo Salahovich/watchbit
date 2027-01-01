@@ -47,6 +47,7 @@ func (d *desk) show() {
 		d.window = nil
 		d.mu.Unlock()
 		if !d.service.StaysOpen() {
+			d.service.MarkUserQuit()
 			d.app.Quit()
 		}
 	})

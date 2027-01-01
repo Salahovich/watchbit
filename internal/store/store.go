@@ -21,6 +21,8 @@ type Settings struct {
 	// StayOpen keeps Watchbit beside the clock when its window is closed.
 	StayOpen bool `json:"stayOpen"`
 	Notify   bool `json:"notify"`
+	// AutoUpdate looks for newer versions twice a day and installs them on quit.
+	AutoUpdate bool `json:"autoUpdate"`
 	// Ping measures the delay of the internet while the window is open.
 	Ping bool `json:"ping"`
 	// PlanGB is what may be used in a month, and 0 without a limit. RenewalDay is when it starts again.
@@ -36,7 +38,7 @@ type Settings struct {
 
 // Standard are the settings of the first start.
 func Standard() Settings {
-	return Settings{Language: "system", Theme: "system", Palette: "watchbit", KeepDays: 30, StayOpen: true, Notify: true, Ping: true, RenewalDay: 1}
+	return Settings{Language: "system", Theme: "system", Palette: "watchbit", KeepDays: 30, StayOpen: true, Notify: true, AutoUpdate: true, Ping: true, RenewalDay: 1}
 }
 
 // Store is a folder.

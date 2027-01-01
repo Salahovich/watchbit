@@ -13,6 +13,7 @@ export interface Settings {
   keepDays: number
   stayOpen: boolean
   notify: boolean
+  autoUpdate: boolean
   /** Measures the delay of the internet while the window is open. */
   ping: boolean
   /** 0 is a plan without a limit. */
@@ -289,6 +290,20 @@ export interface Game {
 /** What Watchbit can open outside of itself. */
 export type Place = 'display' | 'storage' | 'updates' | 'driver'
 
+/** State of the signed-feed updater. */
+export interface UpdateStatus {
+  current: string
+  possible: boolean
+  looking: boolean
+  checked?: number
+  version?: string
+  notes: string[]
+  size: number
+  received: number
+  ready: boolean
+  problem?: string
+}
+
 /** With admin, Windows asks the person first. Without it, these fail with NeedsPermission when Windows wants that. */
 export interface Backend {
   state(): Promise<AppState>
@@ -322,4 +337,8 @@ export interface Backend {
   /** Always makes Windows ask. */
   startSensors(): Promise<void>
   open(place: Place): Promise<void>
+  update(): Promise<UpdateStatus>
+  onUpdate(listener: (status: UpdateStatus) => void): () => void
+  checkUpdate(): Promise<void>
+  restartToUpdate(): Promise<void>
 }

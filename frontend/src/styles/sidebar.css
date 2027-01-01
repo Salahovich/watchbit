@@ -150,3 +150,12 @@
   padding: 8px;
   border-top: 1px solid var(--border);
 }
+
+.view-update {
+  color: var(--accent-text);
+}
+
+.view-update > svg,
+.view-update .view-count {
+  color: inherit;
+}

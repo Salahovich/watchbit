@@ -144,5 +144,13 @@
   "September {0}": "{0} سبتمبر",
   "October {0}": "{0} أكتوبر",
   "November {0}": "{0} نوفمبر",
-  "December {0}": "{0} ديسمبر"
+  "December {0}": "{0} ديسمبر",
+  "Could not reach the update server.": "تعذّر الوصول إلى خادم التحديثات.",
+  "The update information is not valid.": "بيانات التحديث غير صالحة.",
+  "The update could not be downloaded.": "تعذّر تنزيل التحديث.",
+  "The downloaded update did not match its checksum.": "التحديث الذي تم تنزيله لا يطابق بصمة التحقق.",
+  "No update is ready to install.": "لا يوجد تحديث جاهز للتثبيت.",
+  "The update could not be started.": "تعذّر بدء التحديث.",
+  "Watchbit {0} is ready.": "تحديث Watchbit {0} جاهز.",
+  "Installed when you quit.": "سيُثبَّت عند الإنهاء."
 }

@@ -352,5 +352,37 @@
   "Read": "قراءة",
   "Written": "كتابة",
   "Download": "تنزيل",
-  "Upload": "رفع"
+  "Upload": "رفع",
+  "Update ready": "تحديث جاهز",
+  "Watchbit {0} is ready": "تحديث Watchbit {0} جاهز",
+  "Watchbit closes and opens again in a few seconds. Your work continues after that.": "سيُغلق Watchbit ويفتح من جديد خلال بضع ثوانٍ، ثم يواصل عمله.",
+  "Restart now": "إعادة التشغيل الآن",
+  "What's new": "ما الجديد",
+  "Updates": "التحديثات",
+  "Looking for a newer version": "جارٍ البحث عن إصدار أحدث",
+  "Getting Watchbit {0}": "جارٍ تنزيل Watchbit {0}",
+  "One moment.": "لحظة واحدة.",
+  "{0} of {1}": "{0} من {1}",
+  "It is installed when you quit, or now.": "سيُثبَّت عند الإنهاء، أو الآن.",
+  "It is installed when you restart.": "سيُثبَّت عند إعادة التشغيل.",
+  "You have the newest version. Last checked: {0}.": "لديك أحدث إصدار. آخر فحص: {0}.",
+  "Not checked yet.": "لم يُفحص بعد.",
+  "Check now": "فحص الآن",
+  "Update by itself": "التحديث تلقائيًا",
+  "Looks twice a day, and installs a new version when you quit.": "يبحث مرتين يوميًا، ويثبّت الإصدار الجديد عند الإنهاء.",
+  "just now": "الآن",
+  "{0} minutes ago": {
+    "one": "قبل دقيقة واحدة",
+    "two": "قبل دقيقتين",
+    "few": "قبل {0} دقائق",
+    "many": "قبل {0} دقيقة",
+    "other": "قبل {0} دقيقة"
+  },
+  "{0} hours ago": {
+    "one": "قبل ساعة واحدة",
+    "two": "قبل ساعتين",
+    "few": "قبل {0} ساعات",
+    "many": "قبل {0} ساعة",
+    "other": "قبل {0} ساعة"
+  }
 }

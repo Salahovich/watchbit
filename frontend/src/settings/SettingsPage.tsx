@@ -1,14 +1,13 @@
 import { ChartNoAxesColumn, History, Info, type LucideIcon, Palette, SlidersHorizontal } from 'lucide-react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { backend } from '../backend'
-import type { AppState, Language, Settings, Theme } from '../backend/types'
-import { formatBytes, formatPercent } from '../lib/format'
+import type { AppState, Language, Settings, Theme, UpdateStatus } from '../backend/types'
 import { t } from '../lib/lang'
-import { Logo } from '../ui/Logo'
 import { run } from '../ui/run'
 import { Segments, Setting, Switch } from '../ui/Setting'
 import { Titlebar } from '../ui/Titlebar'
 import { useSlidingMark } from '../ui/useSlidingMark'
+import { AboutSection } from './AboutSection'
 import { PaletteChoice } from './PaletteChoice'
 import { PlanSettings } from './PlanSettings'
 import { TimelineSettings } from './TimelineSettings'
@@ -30,10 +29,24 @@ const LANGUAGES: Record<Language, string> = { system: t('System'), en: 'English'
 export interface SectionProps {
   state: AppState
   save: (changes: Partial<Settings>) => void
+  update?: UpdateStatus
+  onShowUpdate: () => void
 }
 
 /** Sections on the left, and the settings of one of them on the right. */
-export function SettingsPage({ state, section, onSection }: { state: AppState; section: Section; onSection: (section: Section) => void }) {
+export function SettingsPage({
+  state,
+  section,
+  onSection,
+  update,
+  onShowUpdate,
+}: {
+  state: AppState
+  section: Section
+  onSection: (section: Section) => void
+  update?: UpdateStatus
+  onShowUpdate: () => void
+}) {
   const nav = useRef<HTMLElement>(null)
   const scroll = useRef<HTMLDivElement>(null)
   useSlidingMark(nav, section)
@@ -61,7 +74,7 @@ export function SettingsPage({ state, section, onSection }: { state: AppState; s
           <div className="settings-content">
             <div key={section} className="settings-column">
               <h2>{SECTIONS[section].name}</h2>
-              <Content state={state} save={save} />
+              <Content state={state} save={save} update={update} onShowUpdate={onShowUpdate} />
             </div>
           </div>
         </div>
@@ -100,26 +113,5 @@ const CONTENT: Record<Section, (props: SectionProps) => ReactNode> = {
   ),
   timeline: TimelineSettings,
   plan: PlanSettings,
-  about: ({ state: { version, self, live } }) => {
-    const own = live.apps.find(({ id }) => id === self)
-    return (
-      <>
-        <div className="about">
-          <Logo size={40} />
-          <div>
-            <h3>Watchbit {version}</h3>
-            <p className="note">{t('What Watchbit sees stays on this computer.')}</p>
-          </div>
-        </div>
-        {own && (
-          <div className="settings-group">
-            <Setting
-              title={t('What Watchbit itself uses')}
-              note={t('{0} of memory and {1} of the processor, with this window. Without the window, it is much less.', formatBytes(own.memory), formatPercent(own.cpu))}
-            />
-          </div>
-        )}
-      </>
-    )
-  },
+  about: AboutSection,
 }

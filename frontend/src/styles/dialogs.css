@@ -67,3 +67,19 @@ dialog[data-closing] {
   }
 }
 
+.update-body {
+  display: grid;
+  gap: 14px;
+}
+
+.update-notes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+

@@ -55,10 +55,41 @@ jobs:
     env:
       NUMBER: ${{ needs.version.outputs.number }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release
           path: dist-release
+      - name: Sign release feed (latest.json)
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          setup="Watchbit-${NUMBER}-windows-amd64-setup.exe"
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${NUMBER}/${setup}"
+          if [ -n "$UPDATE_SIGNING_KEY" ]; then
+            go run ./cmd/signfeed \
+              -version "${NUMBER}" \
+              -installer "dist-release/${setup}" \
+              -url "${url}" \
+              -changelog CHANGELOG.md \
+              -out dist-release/latest.json \
+              -notes-out changelog-notes.md
+          else
+            echo "::warning::UPDATE_SIGNING_KEY secret is not set; skipping latest.json"
+            awk -v v="$NUMBER" '
+              /^## / {
+                h=$0; sub(/^## v?/, "", h); sub(/ .*/, "", h)
+                if (in_sec) exit
+                in_sec=(h == v); next
+              }
+              in_sec && /^- / { print }
+            ' CHANGELOG.md > changelog-notes.md
+          fi
       - name: Attest build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
@@ -72,10 +103,16 @@ jobs:
         run: |
           setup="Watchbit-${NUMBER}-windows-amd64-setup.exe"
           sha=$(tr -d '\r' < dist-release/SHA256SUMS.txt | awk -v f="${setup}" '$2 == f || $2 == "*"f {print $1; exit}')
-          cat > notes.md <<EOF
-          ## Watchbit ${NUMBER}
-
-          A resource monitor for Windows that remembers what slowed the computer down.
+          {
+            echo "## Watchbit ${NUMBER}"
+            echo ""
+            echo "A resource monitor for Windows that remembers what slowed the computer down."
+            if [ -s changelog-notes.md ]; then
+              echo ""
+              echo "### What's new"
+              cat changelog-notes.md
+            fi
+            cat <<EOF
 
           ### Download
           - **\`${setup}\`**: Windows 10 and 11 installer (no administrator rights needed, adds Start Menu shortcut and clean uninstaller).
@@ -85,6 +122,7 @@ jobs:
 
           **SHA-256 (\`${setup}\`):** \`${sha}\`
           EOF
+          } > notes.md
           gh release create "v${NUMBER}" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \

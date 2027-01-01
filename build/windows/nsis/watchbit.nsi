@@ -118,6 +118,15 @@ Section "!${APP_NAME}" SecApp
   WriteRegDWORD HKCU "${UNINST_KEY}" "EstimatedSize" "$0"
   WriteRegDWORD HKCU "${UNINST_KEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNINST_KEY}" "NoRepair" 1
+
+  ; Relaunch Watchbit when invoked silently with /S /OPEN (Restart now).
+  IfSilent 0 no_open
+    ${GetParameters} $0
+    ClearErrors
+    ${GetOptions} $0 "/OPEN" $1
+    IfErrors no_open
+      Exec '"$INSTDIR\${APP_EXE}"'
+  no_open:
 SectionEnd
 
 Section "Start Menu shortcut" SecStartMenu

@@ -1,6 +1,6 @@
 import { Call, Events } from '@wailsio/runtime'
 import { NeedsPermission } from './permission'
-import type { AppState, Backend, Live } from './types'
+import type { AppState, Backend, Live, UpdateStatus } from './types'
 
 const SERVICE = 'github.com/Salahovich/watchbit/internal/app.Service'
 
@@ -44,4 +44,8 @@ export const engine: Backend = {
   games: () => call('Games'),
   startSensors: () => call('StartSensors'),
   open: (place) => call('Open', place),
+  update: () => call('Update'),
+  onUpdate: (listener) => Events.On('update', ({ data }: { data: UpdateStatus }) => listener(data)),
+  checkUpdate: () => call('CheckUpdate'),
+  restartToUpdate: () => call('RestartToUpdate'),
 }

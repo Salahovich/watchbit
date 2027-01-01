@@ -11,6 +11,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"time"
 
@@ -18,6 +19,7 @@ import (
 	"github.com/Salahovich/watchbit/internal/startup"
 	"github.com/Salahovich/watchbit/internal/store"
 	"github.com/Salahovich/watchbit/internal/timeline"
+	"github.com/Salahovich/watchbit/internal/update"
 	"github.com/Salahovich/watchbit/internal/usage"
 	"github.com/Salahovich/watchbit/internal/watch"
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -32,6 +34,9 @@ type Service struct {
 	store    *store.Store
 	notifier *notifications.NotificationService
 	traffics usage.History
+	updater  *update.Updater
+	watching atomic.Bool
+	userQuit atomic.Bool
 	program  string
 	version  string
 	machine  probe.Machine
@@ -85,6 +90,7 @@ func New(settings, cache, program, version string, notifier *notifications.Notif
 	}
 	s.life, s.stop = context.WithCancel(context.Background())
 	s.watcher = watch.New(times, s.chosen.Calm, func(live watch.Live) { application.Get().Event.Emit("live", live) })
+	s.initUpdater(cache)
 	return s, nil
 }
 
@@ -95,6 +101,7 @@ func (s *Service) ServiceStartup(context.Context, application.ServiceOptions) er
 	s.done.Go(func() { s.follow() })
 	s.done.Go(func() { s.play() })
 	s.done.Go(func() { s.ping() })
+	s.done.Go(func() { s.updater.Run(s.life) })
 	return nil
 }
 
@@ -102,11 +109,18 @@ func (s *Service) ServiceStartup(context.Context, application.ServiceOptions) er
 func (s *Service) ServiceShutdown() error {
 	s.stop()
 	s.done.Wait()
-	return s.times.Close()
+	err := s.times.Close()
+	if s.userQuit.Load() && s.settings().AutoUpdate && s.updater.Ready() {
+		if installErr := s.updater.Install(false); installErr != nil {
+			log.Println("could not install update on quit:", installErr)
+		}
+	}
+	return err
 }
 
 // Watched tells whether the window can be seen. Without it, Watchbit looks less often.
 func (s *Service) Watched(open bool) {
+	s.watching.Store(open)
 	s.watcher.Open(open)
 	// Only the last word counts.
 	for _, one := range s.seen {
@@ -148,6 +162,7 @@ func (s *Service) SaveSettings(settings store.Settings) error {
 	})
 	if err == nil {
 		s.relabel()
+		s.updater.Wake()
 		// A new plan may have other alerts.
 		go s.check()
 		err = s.times.Forget(s.settings().KeepDays, time.Now())

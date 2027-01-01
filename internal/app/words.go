@@ -13,7 +13,10 @@ func Tray(s *Service, watchbit *application.App, icon []byte, show func()) {
 	menu := watchbit.NewMenu()
 	open := menu.Add(s.say("Open Watchbit")).OnClick(func(*application.Context) { show() })
 	menu.AddSeparator()
-	quit := menu.Add(s.say("Quit")).OnClick(func(*application.Context) { watchbit.Quit() })
+	quit := menu.Add(s.say("Quit")).OnClick(func(*application.Context) {
+		s.MarkUserQuit()
+		watchbit.Quit()
+	})
 
 	tray := watchbit.SystemTray.New()
 	tray.SetIcon(icon)

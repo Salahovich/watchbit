@@ -1,7 +1,7 @@
-import { Activity, ChartNoAxesColumn, Gauge, History, LayoutGrid, Power, Settings } from 'lucide-react'
+import { Activity, ChartNoAxesColumn, Gauge, History, LayoutGrid, Power, Settings, Sparkles } from 'lucide-react'
 import { type ReactNode, useContext, useRef } from 'react'
-import type { AppState, Load } from '../backend/types'
-import { t } from '../lib/lang'
+import type { AppState, Load, UpdateStatus } from '../backend/types'
+import { isolate, t } from '../lib/lang'
 import { partOf, textOf, wholeOf } from '../lib/load'
 import type { Metric, Page } from '../lib/page'
 import { Logo } from '../ui/Logo'
@@ -13,9 +13,11 @@ interface Props {
   state: AppState
   page: Page
   onPage: (page: Page) => void
+  update?: UpdateStatus
+  onUpdate: () => void
 }
 
-export function Sidebar({ state: { live, machine }, page, onPage }: Props) {
+export function Sidebar({ state: { live, machine }, page, onPage, update, onUpdate }: Props) {
   const sidebar = useRef<HTMLElement>(null)
   useSlidingMark(sidebar, page)
   const entry = (to: Page, name: string, icon: ReactNode, count?: string) => (
@@ -63,6 +65,13 @@ export function Sidebar({ state: { live, machine }, page, onPage }: Props) {
           />
         </dl>
         <nav className="sidebar-end" aria-label={t('Application')} data-marks>
+          {update?.ready && update.version && (
+            <button type="button" className="view view-update" onClick={onUpdate}>
+              <Sparkles size={16} aria-hidden />
+              <span className="view-name">{t('Update ready')}</span>
+              <span className="view-count">{isolate(update.version)}</span>
+            </button>
+          )}
           {entry('settings', t('Settings'), <Settings size={16} aria-hidden />)}
         </nav>
       </div>

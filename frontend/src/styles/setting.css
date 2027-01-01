@@ -17,6 +17,7 @@
 .setting p {
   color: var(--muted);
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 
 .switch {
