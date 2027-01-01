@@ -40,6 +40,8 @@ type Service struct {
 	done     sync.WaitGroup
 	// seen wakes those who only work while somebody looks.
 	seen [2]chan bool
+	// relabel gives the menu beside the clock the words of the language.
+	relabel func()
 	// session is what Windows calls the counter of pictures.
 	session string
 
@@ -77,7 +79,7 @@ func New(settings, cache, program, version string, notifier *notifications.Notif
 	}
 	s := &Service{
 		times: times, store: kept, notifier: notifier, program: program, version: version,
-		machine: probe.Here(), chosen: kept.Settings(), quiet: map[string]bool{},
+		machine: probe.Here(), chosen: kept.Settings(), quiet: map[string]bool{}, relabel: func() {},
 		seen: [2]chan bool{make(chan bool, 1), make(chan bool, 1)}, session: fmt.Sprintf("Watchbit %08x", crc32.ChecksumIEEE([]byte(settings))),
 		sensors: atFirst(),
 	}
@@ -145,6 +147,7 @@ func (s *Service) SaveSettings(settings store.Settings) error {
 		*kept = settings
 	})
 	if err == nil {
+		s.relabel()
 		// A new plan may have other alerts.
 		go s.check()
 		err = s.times.Forget(s.settings().KeepDays, time.Now())
@@ -224,7 +227,7 @@ func (s *Service) notify(a Alert) {
 	if s.notifier == nil || !s.settings().Notify {
 		return
 	}
-	if err := s.notifier.SendNotification(notifications.NotificationOptions{ID: a.ID, Title: a.Title, Body: a.Detail}); err != nil {
+	if err := s.notifier.SendNotification(notifications.NotificationOptions{ID: a.ID, Title: s.say(a.Title), Body: s.say(a.Detail)}); err != nil {
 		log.Println("could not show an alert:", err)
 	}
 }

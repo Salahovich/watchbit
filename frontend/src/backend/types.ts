@@ -1,7 +1,11 @@
 export type Theme = 'system' | 'light' | 'dark'
 export type Palette = 'watchbit' | 'nebula' | 'aurora' | 'neptune' | 'pulsar'
 
+/** System is the language of Windows. */
+export type Language = 'system' | 'en' | 'ar'
+
 export interface Settings {
+  language: Language
   theme: Theme
   palette: Palette
   /** Shows parts of the whole instead of sizes and rates. */

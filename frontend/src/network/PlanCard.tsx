@@ -27,7 +27,7 @@ export function PlanCard({ plan, onSettings }: { plan: Plan; onSettings: () => v
       </header>
       <div className="plan-bar" role="img" aria-label={t('{0} used', formatPercent(part * 100))}>
         <i style={{ width: `${Math.min(100, part * 100)}%` }} />
-        {plan.end > plan.used && <b style={{ left: `${Math.min(100, part * 100)}%`, width: `${Math.max(0, Math.min(100, (100 * plan.end) / plan.limit) - Math.min(100, part * 100))}%` }} />}
+        {plan.end > plan.used && <b style={{ insetInlineStart: `${Math.min(100, part * 100)}%`, width: `${Math.max(0, Math.min(100, (100 * plan.end) / plan.limit) - Math.min(100, part * 100))}%` }} />}
       </div>
       <p>
         <strong>{t('{0} of {1}', formatBytes(plan.used), formatBytes(plan.limit))}</strong>{' '}

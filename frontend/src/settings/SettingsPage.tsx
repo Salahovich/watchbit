@@ -1,7 +1,7 @@
 import { ChartNoAxesColumn, History, Info, type LucideIcon, Palette, SlidersHorizontal } from 'lucide-react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { backend } from '../backend'
-import type { AppState, Settings, Theme } from '../backend/types'
+import type { AppState, Language, Settings, Theme } from '../backend/types'
 import { formatBytes, formatPercent } from '../lib/format'
 import { t } from '../lib/lang'
 import { Logo } from '../ui/Logo'
@@ -24,6 +24,8 @@ const SECTIONS: Record<Section, { name: string; icon: LucideIcon }> = {
 }
 
 const THEMES: Record<Theme, string> = { system: t('System'), light: t('Light'), dark: t('Dark') }
+// Each one in its own language, so that people find theirs.
+const LANGUAGES: Record<Language, string> = { system: t('System'), en: 'English', ar: 'العربية' }
 
 export interface SectionProps {
   state: AppState
@@ -74,6 +76,9 @@ const CONTENT: Record<Section, (props: SectionProps) => ReactNode> = {
       <PaletteChoice value={settings.palette} onChange={(palette) => save({ palette })} />
       <Setting title={t('Light or dark')} note={t('System does the same as Windows.')}>
         <Segments label={t('Light or dark')} options={THEMES} value={settings.theme} onChange={(theme) => save({ theme })} />
+      </Setting>
+      <Setting title={t('Language')} note={t('System is the language of Windows.')}>
+        <Segments label={t('Language')} options={LANGUAGES} value={settings.language} onChange={(language) => save({ language })} />
       </Setting>
     </>
   ),

@@ -1,7 +1,7 @@
 import { AppWindow, Cog, Layers, type LucideIcon, Moon } from 'lucide-react'
 import { useContext } from 'react'
 import type { App, AppKind, Live, Load } from '../backend/types'
-import { many, t } from '../lib/lang'
+import { comma, many, t } from '../lib/lang'
 import { levelOf, sumOf, textOf, type Whole } from '../lib/load'
 import { METRIC_KEYS, METRICS, PAIRS } from '../ui/metrics'
 import { Units } from '../ui/Units'
@@ -50,7 +50,7 @@ function Loads({ load, whole }: { load: Load; whole: Whole }) {
         const { name, icon: Icon } = METRICS[metric]
         const pair = PAIRS[metric]
         return (
-          <span key={metric} className="kind-load" data-level={levelOf(metric, load[metric], whole, true)} title={pair ? `${name}: ${pair.map((one) => `${one.name} ${textOf(one.key, load[one.key], whole, percent)}`).join(', ')}` : name}>
+          <span key={metric} className="kind-load" data-level={levelOf(metric, load[metric], whole, true)} title={pair ? `${name}: ${pair.map((one) => `${one.name} ${textOf(one.key, load[one.key], whole, percent)}`).join(comma)}` : name}>
             <Icon size={14} aria-label={name} />
             {textOf(metric, load[metric], whole, percent)}
           </span>

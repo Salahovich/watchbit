@@ -1,3 +1,4 @@
+import { keptLanguage } from '../lib/lang'
 import { NeedsPermission } from './permission'
 import type { App, AppKind, AppState, Backend, Live, Past, Settings, Spike, Usage } from './types'
 
@@ -22,7 +23,7 @@ const MADE: Made[] = [
   ['system', 'Windows kernel', 'windows', 1, 0.6, 3 * MB, 0, 300_000],
 ]
 
-const settings: Settings = { theme: 'system', palette: 'watchbit', percent: false, keepDays: 30, stayOpen: true, notify: true, ping: true, planGB: 250, renewalDay: 5, calm: [], added: [], told: [] }
+const settings: Settings = { language: keptLanguage(), theme: 'system', palette: 'watchbit', percent: false, keepDays: 30, stayOpen: true, notify: true, ping: true, planGB: 250, renewalDay: 5, calm: [], added: [], told: [] }
 const wave = (at: number, speed: number, shift = 0): number => 0.5 + 0.5 * Math.sin(at / speed + shift) * Math.cos(at / (speed * 2.7) + shift * 3)
 
 const flows = (disk: number, network: number) => ({ disk, read: disk * 0.7, wrote: disk * 0.3, network, down: network * 0.9, up: network * 0.1 })

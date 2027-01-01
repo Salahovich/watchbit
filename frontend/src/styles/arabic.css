@@ -1,0 +1,50 @@
+/* DM Sans has no Arabic letters. These go well with it, and they are only loaded when there are some. */
+@font-face {
+  font-family: 'Readex Pro Variable';
+  font-weight: 160 700;
+  font-display: block;
+  src: url('../../node_modules/@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+60C, U+61B, U+61F, U+621-63A, U+640-656, U+660-671, U+6A1, U+6A4, U+6BA,
+    U+FD3E-FD3F;
+}
+
+/* The letters of a word hold on to each other, so nothing may push them together. */
+[dir='rtl'] * {
+  letter-spacing: normal !important;
+}
+
+/* The name of an app reads in its own direction. It stands and ends where the texts around it do. */
+[dir='rtl']
+  :is(
+    .app-name > span,
+    .row-text :is(h3, p),
+    .fact :is(h3, p),
+    .processes li > span:first-child,
+    .add-list .row > span,
+    .moment li > span:not(.number),
+    .tile > button > span,
+    .app-about p:not(.path-end),
+    input
+  ) {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+[dir='rtl'] .path-end {
+  text-align: right;
+}
+
+/* Time goes from left to right in every chart, also in Arabic ones. Only the words in it turn. */
+[dir='rtl'] :is(.trend, .lanes, .bars-plot, .bars-names, .tools-times) {
+  direction: ltr;
+}
+
+[dir='rtl'] :is(.trend .tip, .bars .tip, .lane header, .lane-times span) {
+  direction: rtl;
+}
+
+[dir='rtl'] .tools-times svg {
+  scale: none;
+}

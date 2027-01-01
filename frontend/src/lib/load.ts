@@ -1,6 +1,6 @@
 import type { App, Live, Load, Machine, Point } from '../backend/types'
 import { formatBytes, formatPercent, formatRate } from './format'
-import { t } from './lang'
+import { isolate } from './lang'
 import type { Metric } from './page'
 
 /** How much there is of everything. */
@@ -33,7 +33,7 @@ export function partOf(key: keyof Load, value: number, whole: Whole): number {
 export function textOf(key: keyof Load, value: number, whole: Whole, percent: boolean): string {
   if (percent || key === 'cpu' || key === 'gpu') return formatPercent(partOf(key, value, whole))
   if (key !== 'memory' && key !== 'gpuMemory') return formatRate(value)
-  return value > 0 ? formatBytes(value) : t('0 MB')
+  return value > 0 ? formatBytes(value) : isolate('0 MB')
 }
 
 export type Level = 'none' | 'low' | 'mid' | 'high'

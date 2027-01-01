@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Point } from '../backend/types'
 import { areaPath, linePath, type Place } from '../lib/chart'
+import { t } from '../lib/lang'
 import { TRAIL } from '../lib/live'
 import { useWidth } from './useWidth'
 
@@ -58,7 +59,7 @@ export function Trend({ points, lines, top, format, height }: Props) {
                 <strong>{format(of(chosen))}</strong> {name}
               </span>
             ))}
-            <small>{Math.max(0, Math.round((points.at(-1)!.at - chosen.at) / 1000))} s ago</small>
+            <small>{t('{0} s ago', Math.max(0, Math.round((points.at(-1)!.at - chosen.at) / 1000)))}</small>
           </div>
         </>
       )}

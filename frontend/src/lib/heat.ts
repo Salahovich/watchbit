@@ -14,8 +14,8 @@ export function heatText(part: keyof Heats, degrees: number): string {
   const [warm, hot] = LIMITS[part]
   switch (heatLevel(part, degrees)) {
     case 'none': return t('This one does not tell.')
-    case 'low': return t('Normal. It is warm from {0} °C on.', warm)
-    case 'mid': return t('Warm, as under a lot of work. It is too hot from {0} °C on.', hot)
+    case 'low': return t('Normal. It is warm from {0} on.', `${warm} °C`)
+    case 'mid': return t('Warm, as under a lot of work. It is too hot from {0} on.', `${hot} °C`)
     default: return t('Too hot. It becomes slower to protect itself. Look for dust and blocked air.')
   }
 }

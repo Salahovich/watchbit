@@ -1,10 +1,14 @@
 package app
 
 import (
+	"regexp"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/Salahovich/watchbit/internal/lang"
 	"github.com/Salahovich/watchbit/internal/probe"
+	"github.com/Salahovich/watchbit/internal/timeline"
 )
 
 func kinds(list []Alert) string {
@@ -44,5 +48,30 @@ func TestHeat(t *testing.T) {
 	}
 	if got := kinds(heatAlerts(99, 0, 80, now)); got != "heat.cpu.2026-03-04 heat.disk.2026-03-04 " {
 		t.Errorf("got %s", got)
+	}
+}
+
+// Each word of an alert can be in a notification, so none may stay English.
+func TestAlertsSpeakArabic(t *testing.T) {
+	now := time.Date(2027, 1, 20, 12, 0, 0, 0, time.Local)
+	day := func(after int) int64 { return now.AddDate(0, 0, after).UnixMilli() }
+	list := heatAlerts(99, 99, 99, now)
+	list = append(list, diskAlerts([]probe.Health{{Name: "Disk A", Letters: "C:", Failing: true}, {Name: "Disk B", Tells: true, Worn: 95}}, now)...)
+	list = append(list, roomAlerts([]probe.Volume{{Letter: "C:", Size: 900 << 30, Free: 1 << 30, System: true}, {Letter: "D:", Size: 900 << 30, Free: 1 << 30}})...)
+	list = append(list, leakAlert(timeline.Leak{Name: "Node.js", Before: 1 << 30, Now: 3 << 30}))
+	for _, used := range []float64{85, 120} {
+		list = append(list, planAlerts(Plan{From: day(-20), To: day(9), Limit: 100, Used: used}, now)...)
+		list = append(list, planAlerts(Plan{From: day(-20), To: day(9), Limit: 100, Used: used, Empty: day(4)}, now)...)
+	}
+	english := regexp.MustCompile(`[a-z]{4,}`)
+	for _, a := range list {
+		for _, text := range []string{a.Title, a.Detail} {
+			if said := lang.Say("ar", text); english.MatchString(strings.ReplaceAll(said, "Windows", "")) {
+				t.Errorf("%q became %q", text, said)
+			}
+		}
+	}
+	if len(list) != 12 {
+		t.Errorf("%d alerts", len(list))
 	}
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { t } from '../lib/lang'
+import { plainDigits, t } from '../lib/lang'
 import { Select } from '../ui/Select'
 import { Setting } from '../ui/Setting'
 import type { SectionProps } from './SettingsPage'
@@ -9,7 +9,7 @@ const DAYS = Array.from({ length: 31 }, (_, i) => ({ value: i + 1, name: t('Day 
 export function PlanSettings({ state: { settings }, save }: SectionProps) {
   const [text, setText] = useState(settings.planGB ? String(settings.planGB) : '')
   const done = (): void => {
-    const size = Number(text.replace(',', '.'))
+    const size = Number(plainDigits(text))
     const good = Number.isFinite(size) && size >= 0
     if (!good) setText(settings.planGB ? String(settings.planGB) : '')
     else if (size !== settings.planGB) save({ planGB: size })

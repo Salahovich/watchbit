@@ -80,7 +80,7 @@ func (s *Service) AddStartup(key, name string) error {
 
 // PickStartup lets the person choose any program. It returns false when they did not.
 func (s *Service) PickStartup() (bool, error) {
-	dialog := application.Get().Dialog.OpenFile().SetTitle("Start with Windows").AddFilter("Programs", "*.exe").CanChooseFiles(true)
+	dialog := application.Get().Dialog.OpenFile().SetTitle(s.say("Start with Windows")).AddFilter(s.say("Programs"), "*.exe").CanChooseFiles(true)
 	if window := application.Get().Window.Current(); window != nil {
 		dialog.AttachToWindow(window)
 	}

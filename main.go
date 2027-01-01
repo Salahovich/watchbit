@@ -72,7 +72,7 @@ func main() {
 		},
 	})
 	notifier.OnNotificationResponse(func(notifications.NotificationResult) { desk.show() })
-	desk.tray()
+	app.Tray(service, desk.app, icon, desk.show)
 	if !slices.Contains(os.Args[1:], "--hidden") {
 		desk.show()
 	}

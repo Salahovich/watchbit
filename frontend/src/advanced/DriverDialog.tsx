@@ -14,7 +14,7 @@ export function DriverDialog({ onClose }: { onClose: () => void }) {
             <p>{t('Windows gives the temperature of the processor only to a driver. Watchbit uses PawnIO, which is free, open source and signed. LibreHardwareMonitor uses it, too.')}</p>
             <ol>
               <li>{t('Download PawnIO from its website, and install it.')}</li>
-              <li>{t('Come back to this page, and choose Show temperature again.')}</li>
+              <li>{t('Come back to this page, and choose Show again.')}</li>
             </ol>
             <p className="note">{t('A driver is a part of Windows then, so only get it from this website. You can uninstall it like any app.')}</p>
           </div>

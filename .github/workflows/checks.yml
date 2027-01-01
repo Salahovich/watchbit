@@ -101,6 +101,7 @@ jobs:
           cp LICENSE bin/zip/LICENSE.txt
           cp internal/chip/modules/README.md bin/zip/PawnIO-modules.md
           cp internal/chip/modules/COPYING bin/zip/PawnIO-modules-LICENSE.txt
+          for font in dm-sans readex-pro; do cp "frontend/node_modules/@fontsource-variable/$font/LICENSE" "bin/zip/font-$font-LICENSE.txt"; done
           powershell -NoProfile -Command "Compress-Archive -Path 'bin/zip/*' -DestinationPath \"bin/release/Watchbit-${version}-windows-amd64.zip\" -Force"
           (cd bin/release && sha256sum "Watchbit-${version}-windows-amd64.exe" "Watchbit-${version}-windows-amd64.zip" > SHA256SUMS.txt)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

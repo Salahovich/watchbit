@@ -19,6 +19,8 @@ It is one file without an installer. It is not signed, so Windows may warn at th
 | **Startup** | What starts with Windows, what it costs in memory now, and a switch for each. Add any app from the start menu, or any file. |
 | **Advanced** | What could be better on this computer, in plain words: temperatures, health and space of the disks, the last games with their average FPS, the internet delay, memory speed, screens, graphics driver, last restart and battery. |
 
+The window, the notifications and the menu beside the clock speak **English and Arabic**, from right to left where that belongs. Charts run from left to right in both. The language follows Windows, or the settings.
+
 It also warns when an app takes more and more memory for hours, when a disk fails or gets full, and when a part is too hot.
 
 ## What it does not do
@@ -74,6 +76,7 @@ go run ./cmd/weigh    # what one look at the computer costs
 | `internal/act` | Ends, closes and calms apps |
 | `internal/startup` | Programs that start with Windows, and adding more |
 | `internal/store` | Settings |
+| `internal/lang` | Arabic: one list for the interface, and one for what the engine says. The English text is the key, and a test fails when a translation is missing |
 | `internal/app` | The bridge to the interface, and the notifications |
 | `internal/structure` | Tests for the size of files and for who may use whom |
 | `frontend/src` | The interface, in React and TypeScript |
@@ -82,6 +85,8 @@ go run ./cmd/weigh    # what one look at the computer costs
 ## Parts by others
 
 `internal/chip/modules` has two modules of [PawnIO.Modules](https://github.com/namazso/PawnIO.Modules), unchanged and under the LGPL 2.1. The licence is next to them.
+
+The fonts are [DM Sans](https://github.com/googlefonts/dm-fonts) and, for Arabic, [Readex Pro](https://github.com/ThomasJockin/readexpro), both under the SIL Open Font License.
 
 ## Release
 

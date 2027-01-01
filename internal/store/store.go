@@ -10,8 +10,10 @@ import (
 
 // Settings are what the person has chosen.
 type Settings struct {
-	Theme   string `json:"theme"`
-	Palette string `json:"palette"`
+	// Language is system, en or ar.
+	Language string `json:"language"`
+	Theme    string `json:"theme"`
+	Palette  string `json:"palette"`
 	// Percent shows parts of the whole instead of sizes and rates.
 	Percent bool `json:"percent"`
 	// KeepDays is how long the timeline goes back.
@@ -34,7 +36,7 @@ type Settings struct {
 
 // Standard are the settings of the first start.
 func Standard() Settings {
-	return Settings{Theme: "system", Palette: "watchbit", KeepDays: 30, StayOpen: true, Notify: true, Ping: true, RenewalDay: 1}
+	return Settings{Language: "system", Theme: "system", Palette: "watchbit", KeepDays: 30, StayOpen: true, Notify: true, Ping: true, RenewalDay: 1}
 }
 
 // Store is a folder.
@@ -59,6 +61,9 @@ func (s *Store) Settings() Settings {
 
 // Sound puts numbers back to where they make sense.
 func Sound(settings Settings) Settings {
+	if settings.Language != "en" && settings.Language != "ar" {
+		settings.Language = "system"
+	}
 	settings.KeepDays = min(365, max(1, settings.KeepDays))
 	settings.RenewalDay = min(31, max(1, settings.RenewalDay))
 	settings.PlanGB = max(0, settings.PlanGB)

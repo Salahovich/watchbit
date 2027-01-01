@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { backend } from '../backend'
 import type { Usage } from '../backend/types'
 import { formatBytes, formatDay, formatLong, formatPercent, formatRate, formatTime } from '../lib/format'
-import { t } from '../lib/lang'
+import { comma, t } from '../lib/lang'
 import type { PastMetric } from '../lib/page'
 import { AppIcon } from '../ui/AppIcon'
 import { Segments } from '../ui/Setting'
@@ -24,7 +24,7 @@ export function Moment({ from, to }: { from: number; to: number }) {
       <h2 className="section-title">
         {t('At {0}', formatTime(from * 1000, to - from < 60))}
         <small>
-          {!today && `${formatDay(from * 1000)}, `}
+          {!today && formatDay(from * 1000) + comma}
           {t('for {0}', formatLong(to - from))}
         </small>
       </h2>

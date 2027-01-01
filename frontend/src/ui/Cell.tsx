@@ -1,5 +1,6 @@
 import { useContext } from 'react'
 import type { Load } from '../backend/types'
+import { comma } from '../lib/lang'
 import { levelOf, textOf, type Whole } from '../lib/load'
 import type { Metric } from '../lib/page'
 import { METRICS, PAIRS } from './metrics'
@@ -20,7 +21,7 @@ export function Cell({ metric, load, whole, by }: Props) {
   const level = levelOf(metric, load[metric], whole)
   const pair = PAIRS[metric]
   return (
-    <span role="cell" className="heat" data-level={level} data-by={by || undefined} title={`${METRICS[metric].name}: ${pair ? pair.map(({ key, name }) => `${name} ${textOf(key, load[key], whole, !percent)}`).join(', ') : textOf(metric, load[metric], whole, !percent)}`}>
+    <span role="cell" className="heat" data-level={level} data-by={by || undefined} title={`${METRICS[metric].name}: ${pair ? pair.map(({ key, name }) => `${name} ${textOf(key, load[key], whole, !percent)}`).join(comma) : textOf(metric, load[metric], whole, !percent)}`}>
       {pair && level !== 'none'
         ? pair.map(({ key, name, icon: Icon }) => (
             <span key={key} className="heat-part">

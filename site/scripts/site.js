@@ -64,6 +64,19 @@ for (const chip of chips) {
   })
 }
 
+// The demo keeps its language itself, and has one from its beginning to its end.
+const language = document.getElementById('demo-language')
+const demoLanguage = () => (frame?.contentDocument?.documentElement.lang === 'ar' ? 'ar' : 'en')
+frame?.addEventListener('load', () => {
+  const arabic = demoLanguage() === 'ar'
+  language.textContent = arabic ? 'English' : 'العربية'
+  language.lang = arabic ? 'en' : 'ar'
+})
+language?.addEventListener('click', () => {
+  localStorage.setItem('watchbit.language', demoLanguage() === 'ar' ? 'en' : 'ar')
+  frame.contentWindow.location.reload()
+})
+
 const shaBtn = document.querySelector('.sha-pill')
 const shaShort = document.getElementById('sha-short')
 const sha = shaBtn?.dataset.sha?.trim()

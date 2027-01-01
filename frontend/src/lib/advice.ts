@@ -1,6 +1,6 @@
 import type { Advanced, Place } from '../backend/types'
 import { formatBytes, formatLong } from './format'
-import { t } from './lang'
+import { locale, t } from './lang'
 
 export interface Advice {
   id: string
@@ -20,14 +20,14 @@ export function adviceOf({ memory, screens, driver, started, battery, disks, vol
   const list: Advice[] = []
   for (const { name, letters, failing, tells, worn } of disks) {
     if (failing) list.push({ id: `failing ${name}`, serious: true, title: t('{0} is failing', name), detail: t('The disk itself says so. Copy what you need from {0} to another one now.', letters) })
-    else if (tells && worn >= 90) list.push({ id: `worn ${name}`, serious: true, title: t('{0} has used {1}% of its life', name, worn), detail: t('It still works, but have a backup, and think about a new one.') })
+    else if (tells && worn >= 90) list.push({ id: `worn ${name}`, serious: true, title: t('{0} has used {1} of its life', name, `${worn}%`), detail: t('It still works, but have a backup, and think about a new one.') })
   }
   for (const { letter, free, size } of volumes) {
     if (size > 40 * GB && free < 30 * GB && free / size < 0.1)
       list.push({ id: `room ${letter}`, title: t('{0} is getting full', letter), detail: t('{0} of {1} are free.', formatBytes(free), formatBytes(size)), place: { to: 'storage', name: t('Free some space') } })
   }
   if (memory.speed > 0 && memory.speed < memory.rated * 0.95)
-    list.push({ id: 'memory', title: t('Your memory could be faster'), detail: t('It runs at {0} MT/s, but can do {1}. Switch on XMP or EXPO in the settings of the mainboard (BIOS).', memory.speed, memory.rated) })
+    list.push({ id: 'memory', title: t('Your memory could be faster'), detail: t('It runs at {0}, but can do {1}. Switch on XMP or EXPO in the settings of the mainboard (BIOS).', `${memory.speed} MT/s`, `${memory.rated} MT/s`) })
   screens.forEach(({ rate, best }, i) => {
     if (rate > 1 && best > rate * 1.1)
       list.push({
@@ -36,9 +36,9 @@ export function adviceOf({ memory, screens, driver, started, battery, disks, vol
       })
   })
   if (driver.date > 0 && now - driver.date > 365 * DAY)
-    list.push({ id: 'driver', title: t('The graphics driver is old'), detail: t('It is from {0}. A newer one from the maker of the card often makes games run better.', new Date(driver.date).toLocaleDateString('en', { month: 'long', year: 'numeric' })) })
+    list.push({ id: 'driver', title: t('The graphics driver is old'), detail: t('It is from {0}. A newer one from the maker of the card often makes games run better.', new Date(driver.date).toLocaleDateString(locale, { month: 'long', year: 'numeric' })) })
   if (battery.there && battery.health > 0 && battery.health < 60)
-    list.push({ id: 'battery', title: t('The battery is worn'), detail: t('It only holds {0}% of what it did when it was new.', Math.round(battery.health)) })
+    list.push({ id: 'battery', title: t('The battery is worn'), detail: t('It only holds {0} of what it did when it was new.', `${Math.round(battery.health)}%`) })
   if (now - started > 14 * DAY)
     list.push({ id: 'restart', title: t('Windows has not restarted for {0}', formatRunning(now - started)), detail: t('A restart finishes updates, and often cures small problems.') })
   return list

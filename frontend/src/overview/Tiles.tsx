@@ -5,7 +5,7 @@ import { type Line, Trend } from '../charts/Trend'
 import { roundUp } from '../lib/chart'
 import { formatBytes, formatDelay, formatHeat, formatLink, formatPercent, formatRate } from '../lib/format'
 import { heatLevel, heatText } from '../lib/heat'
-import { t } from '../lib/lang'
+import { isolate, t } from '../lib/lang'
 import { partOf, textOf, wholeOf } from '../lib/load'
 import type { Metric, Page } from '../lib/page'
 import { METRICS, PAIRS } from '../ui/metrics'
@@ -42,13 +42,13 @@ export function Tiles({ state: { live, points, machine }, onApps, onPage }: Prop
         />
         <Tile
           metric="gpu" name={t('Graphics card')} value={formatPercent(now.gpu)} onClick={() => onApps('gpu')}
-          note={[machine.graphicsMemory > 0 && t('{0} VRAM', percent ? text('gpuMemory', gpuMemory) : formatBytes(gpuMemory)), machine.graphics || t('No graphics card')].filter(Boolean).join(' · ')}
+          note={[machine.graphicsMemory > 0 && t('{0} VRAM', percent ? text('gpuMemory', gpuMemory) : formatBytes(gpuMemory)), machine.graphics ? isolate(machine.graphics) : t('No graphics card')].filter(Boolean).join(' · ')}
           side={<Hot part="gpu" heats={heats} />}
           chart={<Trend points={points} lines={[{ of: ({ gpu }) => gpu }]} top={100} format={formatPercent} height={60} />}
         />
         <Tile
           metric="disk" name={disks.length > 1 && busiest ? t('Disk {0}', busiest.letters) : undefined} value={formatPercent(now.disk)} onClick={() => onApps('disk')}
-          note={free > 0 ? [t('{0} free on {1}', formatBytes(free), system), busiest?.name].filter(Boolean).join(' · ') : (busiest?.name ?? '')}
+          note={free > 0 ? [t('{0} free on {1}', formatBytes(free), system), busiest && isolate(busiest.name)].filter(Boolean).join(' · ') : (busiest?.name ?? '')}
           side={
             <>
               <Hot part="disk" heats={heats} />

@@ -4,8 +4,8 @@ import { Lane, type LaneLine } from '../charts/Lane'
 import { useWidth } from '../charts/useWidth'
 import { indexAt, marksOf, placeAt } from '../lib/axis'
 import { roundUp } from '../lib/chart'
-import { formatBytes, formatDay, formatHeat, formatLong, formatPercent, formatRate, formatTime } from '../lib/format'
-import { t } from '../lib/lang'
+import { formatBytes, formatDay, formatHeat, formatLong, formatPercent, formatRate, formatTime, roundText } from '../lib/format'
+import { comma, t } from '../lib/lang'
 
 interface Props {
   view: View
@@ -68,7 +68,7 @@ export function Lanes({ view, memoryAll, chosen, onChoose }: Props) {
     >
       {points.map((point, i) =>
         point.known || !points[i + 1] ? null : (
-          <i key={point.at} className="lane-break" title={t('Watchbit did not run for {0}', formatLong(points[i + 1]!.at - point.at))} style={{ left: ((i - 1) / last) * width, width: (2 / last) * width }} />
+          <i key={point.at} className="lane-break" title={t('Watchbit did not run for {0}', formatLong(points[i + 1]!.at - point.at))} style={{ left: (Math.max(0, i - 1) / last) * width, width: ((i + 1 - Math.max(0, i - 1)) / last) * width }} />
         ),
       )}
       {spikes.map((spike) => (
@@ -83,7 +83,7 @@ export function Lanes({ view, memoryAll, chosen, onChoose }: Props) {
       {heats.length > 0 && <Lane {...same} name={t('Temperature')} top={100} topName={formatHeat(100)} format={formatHeat} lines={heats} />}
       <Lane {...same} name={t('Disk')} top={100} topName="100%" format={formatPercent} lines={[{ of: ({ disk }) => disk }]} />
       <Lane
-        {...same} name={t('Network')} top={fastest} topName={formatRate(fastest).replace(/\.0+ /, ' ')} format={formatRate}
+        {...same} name={t('Network')} top={fastest} topName={roundText(formatRate(fastest))} format={formatRate}
         lines={[{ name: t('down'), of: ({ down }) => down }, { name: t('up'), of: ({ up }) => up }]}
       />
       {middle !== undefined && <i className="cross cross-chosen" style={{ left: (middle / last) * width }} />}
@@ -91,7 +91,7 @@ export function Lanes({ view, memoryAll, chosen, onChoose }: Props) {
       <div className="lane-times" aria-hidden>
         {marksOf(points, step, ROOM / (width || 1)).map(({ at: time, place, day }) => (
           <span key={time} data-first={place === 0 || undefined} style={{ left: place * width }}>
-            {day && `${formatDay(time * 1000)}, `}
+            {day && formatDay(time * 1000) + comma}
             {formatTime(time * 1000)}
           </span>
         ))}

@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { AdvancedPage } from '../advanced/AdvancedPage'
 import { AppsPage } from '../apps/AppsPage'
 import { backend } from '../backend'
+import { justChosen } from '../lib/lang'
 import type { Metric, Page, Sort } from '../lib/page'
 import { NetworkPage } from '../network/NetworkPage'
 import { OverviewPage } from '../overview/OverviewPage'
@@ -13,6 +14,7 @@ import { Permission } from '../ui/Permission'
 import { run } from '../ui/run'
 import { Toast } from '../ui/Toast'
 import { Units } from '../ui/Units'
+import { useLanguage } from '../ui/useLanguage'
 import { useTheme } from '../ui/useTheme'
 import { Sidebar } from './Sidebar'
 import { useAppState } from './useAppState'
@@ -20,12 +22,13 @@ import { useSidebar } from './useSidebar'
 
 export function App() {
   const state = useAppState()
-  const [page, setPage] = useState<Page>('overview')
+  const [page, setPage] = useState<Page>(justChosen ? 'settings' : 'overview')
   const [section, setSection] = useState<Section>('appearance')
   const [sort, setSort] = useState<Sort>({ by: 'cpu', up: false })
   const [open, setOpen] = useState<string>()
   const sidebar = useSidebar()
   useTheme(state?.settings)
+  useLanguage(state?.settings.language)
   const showApps = useCallback((metric: Metric, app?: string) => {
     setSort({ by: metric, up: false })
     setOpen(app)

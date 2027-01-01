@@ -51,15 +51,3 @@ func (d *desk) show() {
 		}
 	})
 }
-
-func (d *desk) tray() {
-	menu := d.app.NewMenu()
-	menu.Add("Open Watchbit").OnClick(func(*application.Context) { d.show() })
-	menu.AddSeparator()
-	menu.Add("Quit").OnClick(func(*application.Context) { d.app.Quit() })
-	tray := d.app.SystemTray.New()
-	tray.SetIcon(icon)
-	tray.SetTooltip("Watchbit")
-	tray.SetMenu(menu)
-	tray.OnClick(d.show)
-}

@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { backend } from '../backend'
 import type { AppState, Spike } from '../backend/types'
 import { formatDay, formatTime } from '../lib/format'
-import { t } from '../lib/lang'
+import { comma, t } from '../lib/lang'
 import { Nothing } from '../ui/Nothing'
 import { Segments } from '../ui/Setting'
 import { Titlebar } from '../ui/Titlebar'
@@ -52,12 +52,14 @@ export function TimelinePage({ state }: { state: AppState }) {
                 setChosen(undefined)
               }}
             />
-            <button className="icon-button" aria-label={t('Earlier')} title={t('Earlier')} onClick={() => move(-1)}>
-              <ChevronLeft size={17} />
-            </button>
-            <button className="icon-button" aria-label={t('Later')} title={t('Later')} disabled={end === undefined} onClick={() => move(1)}>
-              <ChevronRight size={17} />
-            </button>
+            <span className="tools-times">
+              <button className="icon-button" aria-label={t('Earlier')} title={t('Earlier')} onClick={() => move(-1)}>
+                <ChevronLeft size={17} />
+              </button>
+              <button className="icon-button" aria-label={t('Later')} title={t('Later')} disabled={end === undefined} onClick={() => move(1)}>
+                <ChevronRight size={17} />
+              </button>
+            </span>
             {end !== undefined && (
               <button className="text-button" onClick={() => move(Infinity)}>
                 {t('Back to now')}
@@ -65,7 +67,7 @@ export function TimelinePage({ state }: { state: AppState }) {
             )}
             {view && (
               <span className="tools-end">
-                {formatDay(view.from * 1000)}, {formatTime(view.from * 1000)} – {formatDay(view.to * 1000) !== formatDay(view.from * 1000) && `${formatDay(view.to * 1000)}, `}
+                {formatDay(view.from * 1000) + comma + formatTime(view.from * 1000)} – {formatDay(view.to * 1000) !== formatDay(view.from * 1000) && formatDay(view.to * 1000) + comma}
                 {formatTime(view.to * 1000)}
               </span>
             )}

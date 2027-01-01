@@ -71,7 +71,7 @@ export function StartupPage({ apps }: { apps: App[] }) {
                 <div>
                   <h2>{on.length ? many(on.length, '{0} program starts with Windows', '{0} programs start with Windows') : t('Nothing starts with Windows')}</h2>
                   <p>
-                    {uses > 0 ? t('They use {0} of memory right now. ', formatBytes(uses)) : ''}
+                    {uses > 0 && `${t('They use {0} of memory right now.', formatBytes(uses))} `}
                     {t('What you switch off still works when you open it yourself.')}
                   </p>
                 </div>

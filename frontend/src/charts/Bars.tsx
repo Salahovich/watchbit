@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import type { Amount } from '../backend/types'
 import { roundUp } from '../lib/chart'
-import { formatBytes, formatTime } from '../lib/format'
-import { t } from '../lib/lang'
+import { formatBytes, formatTime, roundText } from '../lib/format'
+import { isolate, locale, t } from '../lib/lang'
 
 const nameOf = (at: number, hours: boolean): string =>
-  hours ? formatTime(at) : new Date(at).toLocaleDateString('en', { weekday: 'short', day: 'numeric', month: 'short' })
+  hours ? formatTime(at) : new Date(at).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short' })
 
 /** What came in and went out in each hour or day, on top of each other. */
 export function Bars({ steps, hours }: { steps: Amount[]; hours: boolean }) {
@@ -27,7 +27,7 @@ export function Bars({ steps, hours }: { steps: Amount[]; hours: boolean }) {
       <div className="bars-plot">
         {[1, 0.5].map((part) => (
           <div key={part} className="bars-grid" style={{ bottom: `${part * 100}%` }}>
-            <span>{formatBytes(top * part).replace(/\.0+ /, ' ')}</span>
+            <span>{roundText(formatBytes(top * part))}</span>
           </div>
         ))}
         <ol>
@@ -63,7 +63,7 @@ export function Bars({ steps, hours }: { steps: Amount[]; hours: boolean }) {
       </div>
       <div className="bars-names" aria-hidden>
         {steps.map(({ at }, i) => (
-          <span key={at}>{i % every === 0 && (hours ? new Date(at).toLocaleTimeString('en', { hour: 'numeric' }) : new Date(at).toLocaleDateString('en', { day: 'numeric', month: 'short' }))}</span>
+          <span key={at}>{i % every === 0 && isolate(hours ? new Date(at).toLocaleTimeString(locale, { hour: 'numeric' }) : new Date(at).toLocaleDateString(locale, { day: 'numeric', month: 'short' }))}</span>
         ))}
       </div>
     </figure>
