@@ -4,6 +4,8 @@ import (
 	"errors"
 	"testing"
 	"time"
+
+	"golang.org/x/sys/windows"
 )
 
 // It asks the real Windows, because the places in the tables can only be checked there.
@@ -11,7 +13,8 @@ func TestWindowsAnswers(t *testing.T) {
 	today := Midnight(time.Now())
 	from := today.AddDate(0, 0, -2)
 	list, err := hours(from, today)
-	if errors.Is(err, ErrOffline) {
+	// Windows Server, which GitHub uses for its checks, does not count this.
+	if errors.Is(err, ErrOffline) || errors.Is(err, windows.Errno(windows.E_NOTIMPL)) {
 		t.Skip(err)
 	}
 	if err != nil {
