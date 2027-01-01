@@ -1,0 +1,170 @@
+/* The choice of a theme. Each one has data-palette, so the variables in it are its own colours. */
+
+.palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 0;
+  border: 0;
+}
+
+.palettes legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 500;
+}
+
+.palette {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--text);
+  transition:
+    box-shadow 160ms var(--shift),
+    scale 240ms var(--crisp);
+}
+
+.palette:hover {
+  box-shadow: inset 0 0 0 1px var(--control);
+}
+
+.palette:active {
+  scale: 0.985;
+}
+
+.palette:has(:checked) {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.palette:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.palette-picture {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  height: 88px;
+  margin: 6px 6px 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--background);
+}
+
+.palette-picture i,
+.palette-picture b {
+  display: block;
+  border-radius: 3px;
+}
+
+.palette-side {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 9px 6px;
+  border-inline-end: 1px solid var(--border);
+  background: var(--sidebar);
+}
+
+.palette-side i {
+  height: 4px;
+  background: var(--control);
+}
+
+.palette-side i:first-child {
+  background: var(--accent);
+}
+
+.palette-page {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  padding: 7px;
+}
+
+.palette-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background:
+    radial-gradient(90% 180% at var(--end) 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
+    var(--surface);
+}
+
+.palette-hero i {
+  width: 34%;
+  height: 4px;
+  background: var(--text);
+}
+
+.palette-hero b {
+  width: 24px;
+  height: 11px;
+  background: var(--ai);
+}
+
+.palette-row {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+.palette-row > i {
+  height: 11px;
+  background: var(--go);
+}
+
+.palette-row > span {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--track);
+}
+
+.palette-row > span > i {
+  height: 100%;
+  background: var(--used-1);
+  transform-origin: 0 50%;
+}
+
+.palette-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 9px;
+}
+
+.palette-name input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.palette-name svg {
+  color: var(--accent-text);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 120ms,
+    scale 260ms var(--crisp);
+}
+
+.palette:has(:checked) .palette-name svg {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Another theme fades in as a whole. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}

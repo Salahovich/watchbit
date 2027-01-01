@@ -1,0 +1,100 @@
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 34px;
+}
+
+.setting > div:first-child {
+  min-width: 0;
+}
+
+.setting > .select {
+  flex: none;
+}
+
+.setting p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 21px;
+  appearance: none;
+  border-radius: 11px;
+  background: var(--control);
+  transition: background-color 160ms var(--shift);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  inset-block: 3px auto;
+  inset-inline: 3px auto;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  transition:
+    translate 260ms var(--crisp),
+    scale 100ms;
+}
+
+.switch:active::after {
+  scale: 0.88;
+}
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::after {
+  translate: calc(var(--way) * 15px);
+}
+
+.segments {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 10px;
+  background: light-dark(rgb(24 24 27 / 6%), var(--raised));
+}
+
+.segments button {
+  position: relative;
+  isolation: isolate;
+  padding: 4px 12px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 140ms var(--shift);
+}
+
+.segments button:hover {
+  color: var(--text);
+}
+
+.segments button[aria-checked='true'] {
+  color: var(--text);
+}
+
+.segments button[aria-checked='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 7px;
+  background: light-dark(#fff, color-mix(in oklab, var(--control), white 5%));
+  box-shadow: light-dark(0 1px 2px rgb(0 0 0 / 8%), none);
+  transform-origin: top left;
+}
+
+.segments button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}

@@ -1,0 +1,253 @@
+/* The advanced page: one card for each subject */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 8px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.card[data-wide] {
+  grid-column: 1 / -1;
+}
+
+.card > h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card > h2 > svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.card > h2 > :is(small, button) {
+  margin-inline-start: auto;
+}
+
+.card > h2 > small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card > p {
+  padding-bottom: 8px;
+}
+
+/* One thing that is good to know */
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 0;
+}
+
+.card > :is(.fact, .disk) + :is(.fact, .disk),
+.advice li + li {
+  border-top: 1px solid var(--border);
+}
+
+.fact > svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.fact > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.fact h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fact > strong {
+  flex: none;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fact .button {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.fact[data-level='mid'] > strong {
+  color: var(--go-text);
+}
+
+.fact[data-level='high'] > strong {
+  color: var(--danger);
+}
+
+/* What is worth doing */
+
+.advice li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 0;
+}
+
+.advice li > svg {
+  flex: none;
+  color: var(--go);
+}
+
+.advice li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.advice [data-serious] :is(svg, h3) {
+  color: var(--danger);
+}
+
+/* Grey is normal, orange is a lot, and red is too much. */
+.level-bar {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--track);
+}
+
+.level-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--landed);
+  transform-origin: var(--from-start);
+  transition: scale 260ms var(--out);
+}
+
+[data-level='mid'] > .level-bar i {
+  background: var(--go);
+}
+
+[data-level='high'] > .level-bar i {
+  background: var(--failed);
+}
+
+[data-health='good'] > svg {
+  color: var(--done);
+}
+
+[data-health='bad'] > svg,
+[data-health='bad'] p {
+  color: var(--danger);
+}
+
+.disk {
+  padding-bottom: 10px;
+}
+
+.volume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 12px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.volume b {
+  font-weight: 600;
+}
+
+.volume .number {
+  color: var(--muted);
+}
+
+.volume .level-bar {
+  grid-column: 1 / -1;
+}
+
+/* Games */
+
+.game-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 104px 56px 80px 72px;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.game-heads {
+  min-height: 30px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.game-line > span:not(:first-child) {
+  text-align: end;
+}
+
+.game-line .app-name > span {
+  display: grid;
+}
+
+.game-line .app-name strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What is asked before Windows asks */
+
+.permission {
+  display: flex;
+  gap: 14px;
+}
+
+.permission > svg {
+  flex: none;
+  color: var(--go);
+}
+
+.permission > div {
+  display: grid;
+  gap: 8px;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+}
+
+.steps ol {
+  display: grid;
+  gap: 4px;
+  padding-inline-start: 20px;
+  list-style: decimal;
+}

@@ -1,0 +1,163 @@
+/* Layout */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  height: 100%;
+  --sidebar-full: 248px;
+  --sidebar-width: var(--sidebar-full);
+  transition: grid-template-columns 280ms var(--out);
+}
+
+.app[data-narrow] {
+  --sidebar-width: 57px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.titlebar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding-block: 0;
+  padding-inline: 16px 12px;
+  --wails-draggable: drag;
+}
+
+.titlebar > button {
+  --wails-draggable: no-drag;
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+
+/* A line shows that something has moved under it. */
+@supports (animation-timeline: scroll()) {
+  .titlebar + .scroll::before {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: block;
+    height: 1px;
+    margin-bottom: -1px;
+    background: var(--border);
+    content: '';
+    /* Without anything to scroll, there is no animation, and so no line. */
+    opacity: 0;
+    animation: show linear both;
+    animation-timeline: scroll();
+    animation-range: 0 24px;
+  }
+}
+
+.titlebar h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.titlebar[data-window-buttons] {
+  padding-inline-end: 0;
+}
+
+.titlebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  --wails-draggable: no-drag;
+}
+
+/* An icon that turns into a text field. The icon stays in it at the start. */
+.swipe-field {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 2px;
+  overflow: clip;
+  border-radius: 10px;
+  transition:
+    width 280ms var(--out),
+    background-color 160ms;
+}
+
+.swipe-field[data-open] {
+  width: var(--open, 190px);
+  background: var(--raised);
+}
+
+.swipe-field > .icon-button {
+  flex: none;
+}
+
+.swipe-field[data-open] > .icon-button:first-child {
+  background: none;
+}
+
+.swipe-field > input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  opacity: 0;
+  transition: opacity 140ms;
+}
+
+.swipe-field[data-open] > input {
+  opacity: 1;
+}
+
+.swipe-field > input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.swipe-field:has(> [aria-invalid]) {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.window-buttons {
+  display: flex;
+  align-self: stretch;
+  --wails-draggable: no-drag;
+}
+
+.window-buttons button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+}
+
+.window-buttons path {
+  fill: none;
+  stroke: currentColor;
+}
+
+.window-buttons button:hover {
+  background: var(--selected);
+}
+
+.small .window-buttons button {
+  width: 42px;
+}
+
+.window-buttons .window-close:hover {
+  background: #c42b1c;
+  color: #fff;
+}

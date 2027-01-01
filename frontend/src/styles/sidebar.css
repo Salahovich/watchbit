@@ -1,0 +1,152 @@
+/* Sidebar */
+
+.sidebar {
+  /* The names of its icons go over the page. */
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--sidebar);
+  border-inline-end: 1px solid var(--border);
+}
+
+/* Always as wide as the open sidebar, which covers what does not fit. The icons stay where they are. */
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--sidebar-full) - 1px);
+  height: 100%;
+}
+
+:is(.wordmark, .view-name, .view-count) {
+  transition: opacity 140ms var(--out);
+}
+
+.view-name {
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+[data-narrow] :is(.wordmark, .view-name, .view-count) {
+  opacity: 0;
+  transition: opacity 90ms var(--in);
+}
+
+/* The names of the icons. The entry itself is the anchor. */
+[data-narrow] .sidebar .view:is(:hover, :focus-visible) {
+  anchor-name: --entry;
+}
+
+[data-narrow] .sidebar .view:is(:hover, :focus-visible) .view-name {
+  position: fixed;
+  position-anchor: --entry;
+  inset-inline-start: calc(anchor(end) + 12px);
+  top: anchor(center);
+  z-index: 5;
+  translate: 0 -50%;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: light-dark(#27272a, #f0f0f1);
+  color: light-dark(#fff, #18181b);
+  opacity: 1;
+  animation: tip 160ms 120ms var(--out) backwards;
+}
+
+@keyframes tip {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--way) * -6px));
+  }
+}
+
+.sidebar .view {
+  transition:
+    width 280ms var(--out),
+    background-color 120ms,
+    color 120ms;
+}
+
+[data-narrow] .sidebar .view {
+  width: 40px;
+}
+
+.sidebar-title {
+  gap: 8px;
+  padding: 0 17px;
+}
+
+.logo-stays {
+  fill: var(--used-1);
+}
+
+.logo-goes {
+  fill: var(--go);
+}
+
+.wordmark {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.views {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px;
+}
+
+.view {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  overflow: hidden;
+  height: 34px;
+  margin-bottom: 1px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.view > svg,
+.view-count {
+  color: var(--muted);
+}
+
+.view-count {
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.view:hover {
+  background: var(--hover);
+}
+
+/* A layer of its own, so that it can slide here from the entry before. */
+.view[aria-current]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 8px;
+  background: var(--selected);
+  transform-origin: top left;
+}
+
+.view[aria-current],
+.view[aria-current]:hover {
+  overflow: visible;
+  background: none;
+}
+
+.sidebar-end {
+  padding: 8px;
+  border-top: 1px solid var(--border);
+}

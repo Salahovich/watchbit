@@ -1,0 +1,194 @@
+/* Controls */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--control);
+  border-radius: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.button:disabled {
+  opacity: 0.45;
+}
+
+.button-red {
+  color: var(--danger);
+}
+
+.button-red:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--danger-wash);
+}
+
+.button-quiet {
+  border-color: transparent;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.button-quiet:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.button-primary {
+  border-color: transparent;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--accent), white 10%);
+}
+
+.button-danger {
+  border-color: transparent;
+  background: #c8202b;
+  color: #fff;
+}
+
+.button-danger:hover:not(:disabled) {
+  background: #d8333e;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  background: var(--selected);
+  color: var(--text);
+}
+
+:is(.button, .icon-button, .section-heading button) {
+  transition:
+    background-color 100ms,
+    color 100ms,
+    border-color 100ms,
+    scale 160ms var(--out);
+}
+
+
+:is(.row, .menu button, .segments button, .select) {
+  transition:
+    background-color 100ms,
+    color 100ms;
+}
+
+:is(.button, .icon-button):active:not(:disabled) {
+  scale: 0.95;
+  transition-duration: 100ms, 100ms, 100ms, 60ms;
+}
+
+.pop {
+  animation: pop 240ms var(--crisp);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+/* What belongs to a page comes in together. */
+.settings-column,
+.page {
+  animation: rise 260ms var(--out);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.text-button {
+  min-height: 24px;
+  padding: 0;
+  border-radius: 3px;
+  color: var(--accent-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.text-button:disabled {
+  opacity: 0.45;
+}
+
+.text-button:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.select,
+.box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 200px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--control);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.box > input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+.select:hover {
+  background: linear-gradient(var(--hover) 0 0), var(--background);
+}
+
+.select > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select > svg {
+  color: var(--muted);
+}
+
+.panel {
+  position: fixed;
+  position-area: block-end span-inline-start;
+  position-try-fallbacks: flip-block;
+  inset: auto;
+  margin: 4px 0;
+  border: 1px solid var(--control);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 18%);
+}

@@ -1,0 +1,158 @@
+/* All rows share one time. The mark of a moment goes through all of them. */
+
+.lanes {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: 4px var(--inset) 0;
+  padding-bottom: 26px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.lanes:focus-visible {
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+.lane header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 20px;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+/* The mark goes behind the numbers. */
+.lane header p {
+  position: relative;
+  z-index: 1;
+  padding-inline-start: 6px;
+  background: var(--background);
+  display: flex;
+  gap: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lane-ground {
+  stroke: var(--border);
+}
+
+/* Watchbit did not run. The chart leaves that time out. */
+.lane-break {
+  position: absolute;
+  inset-block: 24px 26px;
+  background: repeating-linear-gradient(-45deg, var(--border) 0 1px, transparent 1px 5px);
+}
+
+.lane-spike {
+  position: absolute;
+  inset-block: 0 26px;
+  border-radius: 4px;
+  background: var(--go-wash);
+  box-shadow: inset 0 2px var(--go);
+}
+
+.lanes > .cross {
+  inset-block: 0 24px;
+}
+
+.lanes > .cross-chosen {
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--accent);
+}
+
+.lane-times {
+  position: absolute;
+  inset: auto 0 0;
+  height: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lane-times span {
+  position: absolute;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.lane-times [data-first] {
+  translate: 0 0;
+}
+
+.timeline-below {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  margin-top: 26px;
+  padding: 0 var(--inset);
+}
+
+.timeline-below .segments {
+  width: fit-content;
+}
+
+/* Who, and how much of it */
+
+.moment {
+  margin-top: 12px;
+}
+
+.moment li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 7px 0;
+}
+
+.moment li > span:not(.number) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moment li > i {
+  grid-column: 2 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--series-1);
+  transform-origin: var(--from-start);
+  transition: scale 300ms var(--out);
+}
+
+.moment-wide {
+  columns: 2;
+  column-gap: 36px;
+}
+
+.moment-wide li {
+  break-inside: avoid;
+}
+
+.spikes {
+  margin-inline: -10px;
+}
+
+.spikes .row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 6px 10px;
+}
+
+.spikes .quiet {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.spikes [aria-pressed='true'] {
+  background: var(--accent-wash);
+}

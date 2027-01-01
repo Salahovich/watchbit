@@ -1,0 +1,97 @@
+/* A popover, so that dialogs do not cover it. */
+.toast-place {
+  position: fixed;
+  inset-block: auto 22px;
+  inset-inline: var(--sidebar-width) 0;
+  justify-items: center;
+  width: auto;
+  margin: 0;
+  padding: 0 16px;
+  overflow: visible;
+  border: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.toast-place:popover-open {
+  display: grid;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  max-width: 560px;
+  padding-block: 6px;
+  padding-inline: 12px 15px;
+  border-radius: 12px;
+  background: light-dark(#27272a, #f0f0f1);
+  color: light-dark(#fff, #18181b);
+  font-weight: 500;
+  animation: toast-in 260ms var(--settle);
+}
+
+.toast > svg {
+  flex: none;
+}
+
+.toast[data-problem] {
+  padding-inline-end: 8px;
+  background: light-dark(#c8202b, #b81f2a);
+  color: #fff;
+  pointer-events: auto;
+}
+
+.toast .icon-button {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: inherit;
+}
+
+.toast .icon-button:hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+.toast[data-gone] {
+  animation: toast-out 140ms var(--in) forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.dialog-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 20px 20px;
+}
+
+.dialog-body > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.dialog-text {
+  overflow-wrap: anywhere;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

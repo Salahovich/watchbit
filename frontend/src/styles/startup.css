@@ -1,0 +1,54 @@
+/* What starts with Windows */
+
+.startup-line {
+  grid-template-columns: 24px minmax(0, 1fr) auto auto;
+  padding-inline-end: var(--inset);
+  gap: 14px;
+}
+
+.startup-line:has(> .icon-button) {
+  grid-template-columns: 24px minmax(0, 1fr) auto auto auto;
+}
+
+.startup-line .number {
+  font-weight: 400;
+}
+
+.headline > .button {
+  flex: none;
+}
+
+.add-dialog .search-box {
+  flex: none;
+}
+
+.add-dialog .dialog-actions .button-quiet {
+  margin-inline-end: auto;
+}
+
+/* It keeps its height, so that the dialog does not jump while somebody writes. */
+.add-list {
+  height: 340px;
+  margin-inline: -10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.add-list > p {
+  padding: 10px;
+}
+
+.add-list .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 10px;
+}
+
+.add-list .row > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,98 @@
+/* The cards above the list of apps. Each one is a kind of app, with all that it uses. */
+
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kind {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition:
+    background-color 160ms var(--shift),
+    box-shadow 160ms var(--shift),
+    scale 240ms var(--crisp);
+}
+
+.kind:hover {
+  box-shadow: inset 0 0 0 1px var(--control);
+}
+
+.kind:active {
+  scale: 0.985;
+}
+
+.kind[aria-checked='true'] {
+  background: linear-gradient(var(--accent-wash) 0 0), var(--surface);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.kind-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kind-name svg {
+  color: var(--muted);
+}
+
+.kind[aria-checked='true'] .kind-name svg {
+  color: var(--accent-text);
+}
+
+.kind-name small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.kind-loads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.kind-load {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  isolation: isolate;
+  padding: 3px 7px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kind-load::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 7px;
+  content: '';
+  transition: background-color 260ms linear;
+}
+
+.kind-load svg {
+  color: var(--muted);
+}
+
+.kind-load[data-level='none'] {
+  color: var(--muted);
+}
+
+.kind-load[data-level='high'] {
+  font-weight: 600;
+}

@@ -1,0 +1,103 @@
+# Checks every push to master. When frontend/package.json has a version that is not released yet,
+# it also publishes that version and updates the website.
+name: Release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Check release version
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      number: ${{ steps.look.outputs.number }}
+      new: ${{ steps.look.outputs.new }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(jq -er .version frontend/package.json)
+          releases=$(gh release list --exclude-drafts --limit 1000 --json tagName --jq '.[].tagName' || true)
+          new=true
+          if grep -qxF "v$number" <<<"$releases"; then new=false; fi
+          printf 'number=%s\nnew=%s\n' "$number" "$new" | tee -a "$GITHUB_OUTPUT"
+
+  checks:
+    name: Checks
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/checks.yml
+
+  publish:
+    name: Publish v${{ needs.version.outputs.number }}
+    needs: [version, checks]
+    if: needs.version.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      NUMBER: ${{ needs.version.outputs.number }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist-release
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist-release/Watchbit-*.exe
+            dist-release/Watchbit-*.zip
+      - id: publish
+        name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          exe="Watchbit-${NUMBER}-windows-amd64.exe"
+          sha=$(tr -d '\r' < dist-release/SHA256SUMS.txt | awk -v f="${exe}" '$2 == f || $2 == "*"f {print $1; exit}')
+          cat > notes.md <<EOF
+          ## Watchbit ${NUMBER}
+
+          A resource monitor for Windows that remembers what slowed the computer down.
+
+          ### Download
+          - **\`${exe}\`**: one file for Windows 10 and 11, without an installer.
+          - **\`Watchbit-${NUMBER}-windows-amd64.zip\`**: the same file, with the licences.
+
+          The file is not signed, so Windows may warn when you start it for the first time.
+
+          **SHA-256 (\`${exe}\`):** \`${sha}\`
+          EOF
+          gh release create "v${NUMBER}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Watchbit ${NUMBER}" \
+            --notes-file notes.md \
+            --latest \
+            dist-release/*
+
+  site:
+    name: Update website
+    needs: publish
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml

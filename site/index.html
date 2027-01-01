@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-palette="watchbit" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watchbit: a resource monitor for Windows that remembers</title>
+    <meta name="description" content="See what your computer is busy with now, and what slowed it down an hour ago. Free, open source, and light enough to stay on." />
+    <meta property="og:title" content="Watchbit: a resource monitor for Windows that remembers" />
+    <meta property="og:description" content="See what your computer is busy with now, and what slowed it down an hour ago. Free and open source." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://salahovich.github.io/watchbit/" />
+    <meta property="og:image" content="https://salahovich.github.io/watchbit/images/overview.png" />
+    <link rel="icon" href="./images/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles/site.css" />
+    <link rel="stylesheet" href="./styles/hero.css" />
+    <link rel="stylesheet" href="./styles/sections.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top" aria-label="Watchbit home">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <g class="mark-stays">
+              <rect x="2" y="12" width="5.6" height="10" rx="2.3" />
+              <rect x="9.2" y="6" width="5.6" height="16" rx="2.3" />
+              <rect x="16.4" y="10.4" width="5.6" height="11.6" rx="2.3" />
+            </g>
+            <rect class="mark-goes" x="16.4" y="2" width="5.6" height="5.6" rx="2" />
+          </svg>
+          <span>Watchbit</span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#demo">Demo</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#pages">Pages</a>
+          <a href="#trust">Trust</a>
+        </nav>
+        <div class="topbar-end">
+          <div class="palette-dots" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" aria-checked="true" aria-label="Watchbit" data-pick="watchbit" title="Watchbit"></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="Nebula" data-pick="nebula" title="Nebula"></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="Aurora" data-pick="aurora" title="Aurora"></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="Neptune" data-pick="neptune" title="Neptune"></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="Pulsar" data-pick="pulsar" title="Pulsar"></button>
+          </div>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark" title="Switch between light and dark">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+          <a class="btn btn-quiet" href="{{repository}}">GitHub</a>
+          <a class="btn btn-primary" href="{{download}}">Download</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <h1>What slowed your computer down <em>an hour ago</em>?</h1>
+          <p class="hero-sub">
+            The Task Manager only knows now. Watchbit remembers: point at any moment of the last days, and see which apps were busy. It is free, open source, and light enough to stay on.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-hero btn-lg" href="{{download}}">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              {{label}}
+            </a>
+            <a class="btn btn-tint btn-lg" href="#demo">Try it here</a>
+          </div>
+          <div class="release-meta">
+            <span>{{about}}</span>
+            <button type="button" class="sha-pill" data-sha="{{sum}}" hidden>
+              <span>SHA-256</span>
+              <code id="sha-short"></code>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage-section" id="demo">
+        <div class="wrap">
+          <div class="stage-head">
+            <h2>The real interface, with a made-up computer.</h2>
+            <div class="demo-bar" role="toolbar" aria-label="Demo">
+              <button type="button" class="demo-chip is-active" data-demo="./demo/">A calm day</button>
+              <button type="button" class="demo-chip" data-demo="./demo/?busy">A hard day</button>
+              <a class="demo-chip" href="./demo/" target="_blank" rel="noreferrer">Full window ↗</a>
+            </div>
+          </div>
+          <div class="window-shell">
+            <iframe id="demo-frame" class="demo-frame" src="./demo/" title="Watchbit with a made-up computer"></iframe>
+            <img class="demo-picture" src="./images/overview.png" width="1280" height="800" alt="The overview of Watchbit: processor, memory, graphics card, disk and network, and the apps that use the most" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Questions it can answer.</h2>
+            <p>Every ten seconds Watchbit writes down what the computer did and which apps did it. That is enough to look back.</p>
+          </div>
+          <div class="bento-3">
+            <article class="card card-hero">
+              <h3>Why was it slow at 3 o'clock?</h3>
+              <p>The Timeline marks the slow moments of the last hour, day or week, and names the app behind each one.</p>
+            </article>
+            <article class="card">
+              <h3>Which app gets bigger and bigger?</h3>
+              <p>Watchbit tells you when an app takes more and more memory for hours, before the computer slows down.</p>
+            </article>
+            <article class="card">
+              <h3>When is my internet plan used up?</h3>
+              <p>It shows what this computer used per day and per app, for about two months back, and when your plan runs out at this rate.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pages">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Six pages, in plain words.</h2>
+          </div>
+          <div class="bento-6">
+            <article class="card">
+              <h3>Overview</h3>
+              <p>Processor, memory, graphics, disk and network, and one sentence on what is heavy and who causes it.</p>
+            </article>
+            <article class="card">
+              <h3>Apps</h3>
+              <p>One line for each app instead of forty processes. Grey, orange and red say how much a value is. End an app, or calm it down.</p>
+            </article>
+            <article class="card">
+              <h3>Timeline</h3>
+              <p>From the last hour to the last seven days on one screen, with temperatures.</p>
+            </article>
+            <article class="card">
+              <h3>Network</h3>
+              <p>Days, apps and your plan, from what Windows itself has counted.</p>
+            </article>
+            <article class="card">
+              <h3>Startup</h3>
+              <p>What starts with Windows and what it costs, with a switch for each. Add any app you like.</p>
+            </article>
+            <article class="card">
+              <h3>Advanced</h3>
+              <p>Temperatures, disk health, the average FPS of your games, internet delay, and what could be better on this computer.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="trust">
+        <div class="wrap trust-grid">
+          <div class="section-head">
+            <h2>Lighter than what it finds.</h2>
+            <p>
+              A monitor that slows the computer down is part of the problem. Without its window, Watchbit took about 15 MB of memory and less than 0.1% of the processor on a computer with an Intel Core i5-12400F.
+            </p>
+          </div>
+          <ul class="guard-list">
+            <li>
+              <strong>It sends nothing about you</strong>
+              <span>No account and no telemetry. It pings 1.1.1.1 to measure the internet delay, and a switch turns that off.</span>
+            </li>
+            <li>
+              <strong>No administrator rights</strong>
+              <span>When one action needs them, Watchbit first says why, and then Windows asks you.</span>
+            </li>
+            <li>
+              <strong>It knows what Windows needs</strong>
+              <span>It refuses to end the parts that would crash the computer.</span>
+            </li>
+            <li>
+              <strong>No “boost” button</strong>
+              <span>Memory cleaners make a computer slower. Watchbit shows the cause, and you decide.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="download-band">
+        <div class="wrap download-inner">
+          <div>
+            <h2>Find out what slows it down.</h2>
+            <p>One file for Windows 10 and 11, without an installer. It is not signed, so Windows may warn at the first start.</p>
+          </div>
+          <div class="download-actions">
+            <a class="btn btn-hero btn-lg" href="{{download}}">{{label}}</a>
+            <a class="btn btn-quiet btn-lg" href="{{repository}}/releases">All releases</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>Watchbit {{version}} · MIT licence</span>
+        <nav aria-label="Links">
+          <a href="{{repository}}">Source code</a>
+          <a href="{{repository}}/releases">Releases</a>
+          <a href="{{repository}}/issues">Report a problem</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="./scripts/site.js" defer></script>
+  </body>
+</html>

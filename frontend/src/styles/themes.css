@@ -1,0 +1,93 @@
+/*
+ * Five disciplined themes (light and dark). Each theme pairs its own neutral surfaces
+ * and ONE main theme accent (--accent) with Watchbit's single Hero gold (--go) from base.css.
+ * --used-1 and --ai automatically derive from --accent so there are never 3–4 competing colors.
+ */
+
+[data-palette='nebula'] {
+  --background: light-dark(#fef8fb, #12090e);
+  --sidebar: light-dark(#faecf3, #0b0408);
+  --surface: light-dark(#fffefe, #1b1016);
+  --raised: light-dark(#f7eaf1, #271921);
+  --border: light-dark(#ebdae3, #2f2028);
+  --control: light-dark(#dfc8d4, #412d38);
+  --text: light-dark(#302229, #f8f1f5);
+  --muted: light-dark(#705d67, #ad97a3);
+  --track: light-dark(#efe0e8, #2c1e26);
+  --landed: light-dark(#896579, #a3778f);
+  --idle: light-dark(#b7a0ac, #6a535f);
+  --rail: light-dark(#e7d5de, #35242d);
+  --still: light-dark(#c9b4bf, #58444e);
+  --accent: light-dark(#c81d72, #d63a84);
+  --accent-wash: light-dark(rgb(200 29 114 / 7%), rgb(214 58 132 / 13%));
+  --accent-text: light-dark(#b51465, #f284b4);
+  --endless: light-dark(#f199b7, #ee90b1);
+  --series-1: light-dark(#c81d72, #e76498);
+  --series-2: light-dark(#896579, #a3778f);
+}
+
+[data-palette='aurora'] {
+  --background: light-dark(#f5fcf9, #050f0a);
+  --sidebar: light-dark(#e6f4ed, #020805);
+  --surface: light-dark(#fcfffe, #0a1711);
+  --raised: light-dark(#e5f2ec, #12221b);
+  --border: light-dark(#d3e5dc, #182a22);
+  --control: light-dark(#bed6ca, #233a30);
+  --text: light-dark(#1b2a23, #eff5f2);
+  --muted: light-dark(#54695f, #8ea59a);
+  --track: light-dark(#d9e9e1, #172720);
+  --landed: light-dark(#527c6a, #60937c);
+  --idle: light-dark(#96aea3, #486156);
+  --rail: light-dark(#cde0d7, #1b2f26);
+  --still: light-dark(#abc1b6, #3a5046);
+  --accent: light-dark(#057a4c, #10945f);
+  --accent-wash: light-dark(rgb(5 122 76 / 7%), rgb(16 148 95 / 13%));
+  --accent-text: light-dark(#056e44, #5cc28f);
+  --endless: light-dark(#76cd9c, #68c894);
+  --series-1: light-dark(#057a4c, #14a36b);
+  --series-2: light-dark(#527c6a, #60937c);
+}
+
+[data-palette='neptune'] {
+  --background: light-dark(#f4fcfd, #040e11);
+  --sidebar: light-dark(#e3f4f8, #01080b);
+  --surface: light-dark(#fdfefe, #07161a);
+  --raised: light-dark(#e3f1f5, #0f2126);
+  --border: light-dark(#d0e4e9, #14292e);
+  --control: light-dark(#bad5dc, #1e393f);
+  --text: light-dark(#182a2e, #eef5f7);
+  --muted: light-dark(#50686e, #8aa4aa);
+  --track: light-dark(#d6e8ed, #13262b);
+  --landed: light-dark(#4a7a86, #56909f);
+  --idle: light-dark(#92adb4, #436068);
+  --rail: light-dark(#cadfe5, #182e33);
+  --still: light-dark(#a7c0c6, #364f55);
+  --accent: light-dark(#03748b, #0e8ea8);
+  --accent-wash: light-dark(rgb(3 116 139 / 7%), rgb(14 142 168 / 13%));
+  --accent-text: light-dark(#026c82, #52bdd6);
+  --endless: light-dark(#57c8e6, #3fc3e4);
+  --series-1: light-dark(#03748b, #14a2bf);
+  --series-2: light-dark(#4a7a86, #56909f);
+}
+
+[data-palette='pulsar'] {
+  --background: light-dark(#faf9ff, #0d0a14);
+  --sidebar: light-dark(#f1eefd, #07050d);
+  --surface: light-dark(#fefeff, #15111e);
+  --raised: light-dark(#efecfa, #1f1b2b);
+  --border: light-dark(#e0ddef, #262233);
+  --control: light-dark(#d0cbe4, #353046);
+  --text: light-dark(#272433, #f4f2f9);
+  --muted: light-dark(#646075, #9f9bb2);
+  --track: light-dark(#e5e2f3, #242030);
+  --landed: light-dark(#746a93, #897daf);
+  --idle: light-dark(#a9a4bd, #5c5670);
+  --rail: light-dark(#dcd8ec, #2b273a);
+  --still: light-dark(#bcb7ce, #4c475d);
+  --accent: light-dark(#7c3aed, #8d52f6);
+  --accent-wash: light-dark(rgb(124 58 237 / 7%), rgb(141 82 246 / 14%));
+  --accent-text: light-dark(#6d28d9, #b794ff);
+  --endless: light-dark(#bda9f6, #b8a1f5);
+  --series-1: light-dark(#7c3aed, #9c6bf8);
+  --series-2: light-dark(#746a93, #897daf);
+}

@@ -1,0 +1,201 @@
+/* Settings — Cosmic two-column layout */
+
+.settings {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  min-height: 100%;
+}
+
+.settings-nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding-block: 4px 8px;
+  padding-inline: 10px;
+}
+
+.settings-nav .view {
+  grid-template-columns: 16px minmax(0, 1fr);
+}
+
+.settings-content {
+  border-inline-start: 1px solid var(--border);
+  padding-block: 8px 32px;
+  padding-inline: 28px var(--inset);
+}
+
+.settings-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 720px;
+}
+
+.settings-column > h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+}
+
+.settings-column > .setting {
+  min-height: 64px;
+  padding-block: 12px;
+}
+
+.settings-column > :is(.setting, .browser, .palettes) + :is(.setting, .browser),
+.settings-group > .setting + .setting,
+.settings-group > .browser + .browser,
+.agent-log > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.settings-group {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.settings-none {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.browser {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding-block: 10px;
+}
+
+.browser > :is(img, svg) {
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+}
+
+.browser > svg {
+  padding: 3px;
+}
+
+.browser p,
+.steps .note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.browser-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 5px 12px;
+  counter-increment: step;
+}
+
+.steps > li::before {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  grid-row: span 3;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--muted);
+  content: counter(step);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.steps > li > * {
+  grid-column: 2;
+}
+
+.steps > li > p:first-child {
+  line-height: 24px;
+}
+
+.copy-line {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding-block: 0;
+  padding-inline: 12px 3px;
+  border-radius: 10px;
+  background: var(--raised);
+}
+
+.copy-line code {
+  overflow: hidden;
+  flex: 1;
+  font: inherit;
+  text-overflow: ellipsis;
+  user-select: text;
+  white-space: nowrap;
+}
+
+.about {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+kbd {
+  padding: 1px 7px 2px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  background: var(--raised);
+  font: inherit;
+  font-size: 13px;
+}
+
+.agent-log {
+  display: grid;
+  max-height: 232px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-log li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  color: var(--muted);
+}
+
+.agent-log span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-log strong {
+  margin-inline-end: 4px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.agent-log time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,232 @@
+/* The list of apps. The colour behind a value says how much it is: grey, orange or red. */
+
+.app-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(var(--columns, 6), var(--column, 102px));
+  align-items: center;
+  width: 100%;
+  padding-inline: var(--inset) 6px;
+  gap: 3px;
+}
+
+button.app-line {
+  min-height: 40px;
+  border-radius: 14px;
+}
+
+.app-heads {
+  position: sticky;
+  top: 50px;
+  z-index: 2;
+  height: 32px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.app-heads button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+  padding: 0 9px 0 0;
+  white-space: nowrap;
+}
+
+.app-heads button:first-child {
+  flex-direction: row-reverse;
+}
+
+.app-heads button:is(:hover, [aria-sort]) {
+  color: var(--text);
+}
+
+.app-heads [aria-sort] {
+  font-weight: 600;
+}
+
+.app-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.app-name > .lucide-chevron-right {
+  flex: none;
+  margin-inline: -4px -3px;
+  color: var(--muted);
+  transition: rotate 220ms var(--out);
+}
+
+[data-open] > .app-line .app-name > .lucide-chevron-right {
+  rotate: 90deg;
+}
+
+.app-name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-name small {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-name .tag {
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--raised);
+  white-space: nowrap;
+}
+
+.app-name .tag-red {
+  background: var(--danger-wash);
+  color: var(--danger);
+}
+
+.leaf {
+  flex: none;
+  color: var(--done);
+}
+
+.heat {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: 32px;
+  padding: 1px 9px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.heat::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 7px;
+  background: transparent;
+  content: '';
+  transition: background-color 260ms linear;
+}
+
+[data-level='low']::before {
+  background: light-dark(rgb(24 24 27 / 6%), rgb(255 255 255 / 7%));
+}
+
+[data-level='mid']::before {
+  background: color-mix(in oklab, var(--go), transparent 70%);
+}
+
+[data-level='high']::before {
+  background: color-mix(in oklab, var(--failed), transparent 72%);
+}
+
+.heat-part {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.heat-part svg {
+  color: var(--muted);
+}
+
+.heat:is([data-by], [data-level='high']) {
+  font-weight: 600;
+}
+
+.heat[data-level='none'] {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.app-details {
+  display: grid;
+  gap: 14px;
+  min-height: 90px;
+  padding: 4px var(--inset) 16px 46px;
+}
+
+.app-about .path-end {
+  color: var(--muted);
+  font-size: 13px;
+  user-select: text;
+}
+
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.processes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62px 76px 62px 76px 92px 28px;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.processes li > span:not(:first-child) {
+  color: var(--muted);
+  text-align: end;
+}
+
+.processes li > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.processes small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* One that was told to end. A red light runs over it until it is gone. */
+
+.app-row {
+  position: relative;
+  /* Rows that cannot be seen are not drawn. */
+  content-visibility: auto;
+  contain-intrinsic-height: auto 40px;
+}
+
+.app-row[data-ending] > .app-line {
+  opacity: 0.6;
+  transition: opacity 200ms;
+}
+
+.app-row[data-ending]::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--failed), transparent 76%), transparent) no-repeat;
+  background-size: 45% 100%;
+  content: '';
+  animation: ending 900ms linear infinite;
+}
+
+@keyframes ending {
+  from {
+    background-position: -90% 0;
+  }
+
+  to {
+    background-position: 190% 0;
+  }
+}

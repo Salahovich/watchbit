@@ -1,0 +1,82 @@
+# The steps behind `wails3 dev` and `wails3 build`.
+version: '3'
+
+vars:
+  APP_NAME: watchbit
+  BIN_DIR: bin
+  VITE_PORT: '{{.WAILS_VITE_PORT | default 9246}}'
+  ARCH: '{{.ARCH | default ARCH}}'
+
+tasks:
+  dev:
+    summary: Runs Watchbit and reloads it on changes
+    cmds:
+      - wails3 dev -config ./build/config.yml -port {{.VITE_PORT}}
+
+  build:
+    summary: Builds bin/watchbit.exe. DEV=true makes one to debug
+    deps:
+      - task: frontend
+        vars: { DEV: '{{.DEV}}' }
+    cmds:
+      - wails3 generate syso -arch {{.ARCH}} -icon build/windows/icon.ico -manifest build/windows/wails.exe.manifest -info build/windows/info.json -out wails_windows_{{.ARCH}}.syso
+      - go build {{.FLAGS}} -o "{{.BIN_DIR}}/{{.APP_NAME}}.exe"
+      - powershell Remove-Item *.syso
+    vars:
+      FLAGS: '{{if eq .DEV "true"}}-buildvcs=false -gcflags=all="-l"{{else}}-tags production -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui"{{end}}'
+    env:
+      GOOS: windows
+      GOARCH: '{{.ARCH}}'
+      CGO_ENABLED: 0
+
+  run:
+    summary: Starts what build has made
+    cmds:
+      - '{{.BIN_DIR}}/{{.APP_NAME}}.exe'
+
+  icons:
+    summary: Makes the icon of the program after a change of build/appicon.png
+    cmds:
+      - wails3 generate icons -input build/appicon.png -windowsfilename build/windows/icon.ico -macfilename ""
+
+  frontend:
+    summary: Builds the interface into frontend/dist
+    dir: frontend
+    deps: [packages, bindings]
+    sources:
+      - "**/*"
+      - exclude: node_modules/**/*
+      - exclude: dist/**/*
+    generates:
+      - dist/**/*
+    cmds:
+      - npm run {{if eq .DEV "true"}}build:dev{{else}}build{{end}} -q
+
+  dev:frontend:
+    summary: Serves the interface while wails3 dev runs
+    dir: frontend
+    deps: [packages]
+    cmds:
+      - npm run dev -- --port {{.VITE_PORT}} --strictPort
+
+  packages:
+    internal: true
+    dir: frontend
+    sources:
+      - package.json
+      - package-lock.json
+    generates:
+      - node_modules/.package-lock.json
+    cmds:
+      - npm install
+
+  bindings:
+    summary: Writes what the interface can call in Go to frontend/bindings
+    sources:
+      - "**/*.go"
+      - go.mod
+      - go.sum
+    generates:
+      - frontend/bindings/**/*
+    cmds:
+      - wails3 generate bindings -clean=true -ts -i

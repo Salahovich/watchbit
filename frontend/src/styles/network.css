@@ -1,0 +1,97 @@
+.asked {
+  transition: opacity 160ms;
+}
+
+.asked[data-old] {
+  opacity: 0.45;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.total strong {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.total span {
+  color: var(--muted);
+}
+
+.total + .bars figcaption {
+  margin: -20px 0 30px;
+}
+
+.page > .asked + .asked {
+  margin-top: 30px;
+}
+
+.plan {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.plan header,
+.plan-none {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plan h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.plan p {
+  color: var(--muted);
+}
+
+.plan p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.plan-bar {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--track);
+}
+
+.plan-bar :is(i, b) {
+  position: absolute;
+  inset-block: 0;
+  background: var(--used-1);
+}
+
+.plan-bar i {
+  border-radius: 5px 0 0 5px;
+}
+
+/* What is still to come is only a guess. */
+.plan-bar b {
+  margin-inline-start: 2px;
+  opacity: 0.35;
+}
+
+[data-mood='short'] .plan-bar :is(i, b) {
+  background: var(--go);
+}
+
+[data-mood='over'] .plan-bar i {
+  background: var(--failed);
+}

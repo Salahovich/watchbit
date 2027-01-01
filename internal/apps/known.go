@@ -1,0 +1,60 @@
+package apps
+
+type entry struct {
+	name, what string
+	// anywhere is for programs that are not in the folder of Windows.
+	anywhere bool
+}
+
+// wellKnown explains what people look up most. A new one is one line.
+var wellKnown = map[string]entry{
+	"system":                      {"Windows kernel", "The core of Windows and its drivers. High use usually comes from a driver or from much work with files.", true},
+	"registry":                    {"Registry", "Holds the settings of Windows and apps in memory.", true},
+	"memcompression":              {"Compressed memory", "Windows squeezes memory that is not in use, so that more fits. A big number here is normal.", true},
+	"secure system":               {"Secure System", "A walled-off part of Windows that guards passwords and keys.", true},
+	"smss.exe":                    {"", "Starts the sessions of Windows. It cannot be ended.", false},
+	"csrss.exe":                   {"", "A part that Windows cannot run without. It cannot be ended.", false},
+	"wininit.exe":                 {"", "Starts the parts of Windows. It cannot be ended.", false},
+	"winlogon.exe":                {"", "Takes care of signing in and out. It cannot be ended.", false},
+	"services.exe":                {"", "Starts and stops the services of Windows. It cannot be ended.", false},
+	"lsass.exe":                   {"", "Checks passwords and permissions. It cannot be ended.", false},
+	"svchost.exe":                 {"Windows services", "Many services of Windows share this program, such as updates, sound and the network.", false},
+	"dwm.exe":                     {"Window manager", "Draws all windows on the screen. It works more with many screens and moving pictures.", false},
+	"explorer.exe":                {"Windows Explorer", "The desktop, the taskbar and the windows with folders.", false},
+	"fontdrvhost.exe":             {"", "Draws fonts in a safe place.", false},
+	"audiodg.exe":                 {"Windows audio", "Mixes the sound of all apps and applies its effects.", false},
+	"ctfmon.exe":                  {"", "Needed for typing in other languages, for handwriting and speech.", false},
+	"sihost.exe":                  {"", "Shows parts of the desktop, such as the start menu and notifications.", false},
+	"taskhostw.exe":               {"Scheduled Windows tasks", "Runs small planned jobs of Windows.", false},
+	"runtimebroker.exe":           {"", "Checks what apps from the Store may do.", false},
+	"searchindexer.exe":           {"Windows Search", "Reads your files so that searching is fast. It works most after many files have changed.", false},
+	"searchapp.exe":               {"Windows Search", "The search in the taskbar.", false},
+	"searchhost.exe":              {"Windows Search", "The search in the taskbar.", false},
+	"startmenuexperiencehost.exe": {"Start menu", "Shows the start menu.", false},
+	"shellexperiencehost.exe":     {"", "Shows the clock, the calendar and other small panels.", false},
+	"textinputhost.exe":           {"", "The touch keyboard and the panel with emoji.", false},
+	"applicationframehost.exe":    {"", "Draws the frames of apps from the Store.", false},
+	"spoolsv.exe":                 {"Printing", "Sends pages to printers.", false},
+	"wmiprvse.exe":                {"", "Answers questions of other programs about this computer. High use is caused by the one that asks.", false},
+	"dllhost.exe":                 {"", "Runs small parts of other programs, such as the previews of pictures.", false},
+	"wudfhost.exe":                {"", "Runs drivers of devices in a safe place.", false},
+	"tiworker.exe":                {"Windows Update", "Installs updates. It is busy for a while after an update and then stops.", false},
+	"trustedinstaller.exe":        {"Windows Update", "Installs updates. It is busy for a while after an update and then stops.", false},
+	"mousocoreworker.exe":         {"Windows Update", "Looks for updates and downloads them.", false},
+	"usoclient.exe":               {"Windows Update", "Looks for updates and downloads them.", false},
+	"compattelrunner.exe":         {"", "Checks whether this computer is ready for updates, and sends data about it to Microsoft.", false},
+	"wermgr.exe":                  {"", "Reports crashes to Microsoft.", false},
+	"smartscreen.exe":             {"", "Warns about unsafe programs and websites.", false},
+	"msmpeng.exe":                 {"Microsoft Defender", "Protects against viruses. It is busy while it scans files, also those that other apps use.", true},
+	"nissrv.exe":                  {"Microsoft Defender", "Looks for attacks in network traffic.", true},
+	"securityhealthservice.exe":   {"", "Shows how safe this computer is.", false},
+	"securityhealthsystray.exe":   {"", "The shield icon beside the clock.", false},
+	"vmmem":                       {"Virtual machine", "The memory and the work of WSL, Docker or another virtual machine. It gets smaller when that is stopped.", true},
+	"vmmemwsl":                    {"Linux (WSL)", "The memory and the work of Linux in Windows. It gets smaller after wsl --shutdown.", true},
+	"vmwp.exe":                    {"", "Runs a virtual machine.", false},
+	"vmcompute.exe":               {"", "Manages virtual machines and containers.", false},
+	"msedgewebview2.exe":          {"WebView2 of other apps", "Draws the windows of apps that are made like websites.", true},
+	"officeclicktorun.exe":        {"", "Keeps Microsoft Office up to date.", true},
+	"onedrive.exe":                {"OneDrive", "Keeps files the same here and in the cloud. It is busy after many files have changed.", true},
+	"conhost.exe":                 {"", "Shows the window of a command line.", false},
+}

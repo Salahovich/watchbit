@@ -1,0 +1,166 @@
+[data-palette='watchbit'],
+:root {
+  --background: light-dark(#fcfcfc, #0a0a0a);
+  --sidebar: light-dark(#f4f4f5, #050505);
+  --surface: light-dark(#ffffff, #111111);
+  --raised: light-dark(#f4f4f5, #191919);
+  --border: light-dark(#e4e4e7, #1f1f1f);
+  --control: light-dark(#d4d4d8, #2c2c2c);
+  --text: light-dark(#27272a, #f5f5f5);
+  --muted: light-dark(#66666f, #949494);
+  --accent: light-dark(#1b4ed8, #346bf1);
+  --accent-text: light-dark(#1b4ed8, #7ea2ff);
+  --accent-wash: light-dark(rgb(27 78 216 / 7%), rgb(52 107 241 / 12%));
+  --endless: light-dark(#8fb0f8, #86abff);
+  /* Charts: checked for colour blindness and contrast on both backgrounds. */
+  --series-1: light-dark(#1b4ed8, #4f86ff);
+  --series-2: light-dark(#c2410c, #e0791c);
+  --track: light-dark(#e9e9ec, #1e1e20);
+  --landed: light-dark(#5f6b8c, #7383ab);
+  /* A bar that waits, the empty part of a file, and what is there of one that does not go on. */
+  --idle: light-dark(#a6a6b0, #5a5a62);
+  --rail: light-dark(#dfdfe4, #2a2a2e);
+  --still: light-dark(#b9b9c2, #4a4a50);
+  /* ONE Hero color across the app: refined warm gold for reclaimable space. */
+  --go: light-dark(#c97800, #e8a230);
+  --go-soft: light-dark(#ebd0a2, #6b4e1e);
+  --go-text: light-dark(#9a5900, #f3ba54);
+  --go-wash: light-dark(rgb(201 120 0 / 8%), rgb(232 162 48 / 10%));
+}
+
+/* Re-evaluated on every [data-palette] (both root and Settings preview cards) so derived tokens match that palette. */
+:root,
+[data-palette] {
+  --used-1: light-dark(color-mix(in oklab, var(--accent) 78%, var(--landed)), color-mix(in oklab, var(--accent) 82%, var(--landed)));
+  --ai: var(--accent);
+  --ai-text: var(--accent-text);
+  --ai-wash: var(--accent-wash);
+}
+
+:root {
+  color-scheme: light dark;
+  --hover: light-dark(rgb(24 24 27 / 5%), rgb(255 255 255 / 5%));
+  --selected: light-dark(rgb(24 24 27 / 8%), rgb(255 255 255 / 9%));
+  --danger: light-dark(#d3141f, #ff6a71);
+  /* Bars and rings of what has failed, and of what has no known end. */
+  --failed: light-dark(#e60012, #ff1f2e);
+  --danger-wash: light-dark(rgb(211 20 31 / 6%), rgb(251 65 74 / 11%));
+
+  /* Stripes distinguish "Your decision" from "Safe to delete" without relying on colour alone. */
+  --choice: repeating-linear-gradient(-45deg, var(--go) 0 2px, var(--go-soft) 2px 5px);
+  --done: light-dark(#15803d, #45d483);
+
+  /* What is on a page is this wide at most, and text in it starts this far from its edge. */
+  --page: 1156px;
+  --inset: 14px;
+
+  /* The way that reading goes: 1 to the right, -1 to the left. */
+  --way: 1;
+  --onward: 90deg;
+  --end: 100%;
+  --from-start: center left;
+  --from-end: center right;
+
+  /* Motion. The same values are in motion.ts. */
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --in: cubic-bezier(0.4, 0, 1, 1);
+  --shift: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Goes 3% and 6% too far before it settles. */
+  --crisp: linear(0, 0.118, 0.353, 0.59, 0.779, 0.907, 0.982, 1.019, 1.031, 1.03, 1.023, 1.015, 1);
+  /* Slow, then a rush, then a soft end. */
+  --batch: 600ms cubic-bezier(0.75, 0, 0.4, 1);
+  --quick: 240ms cubic-bezier(0.3, 0.4, 0.4, 1);
+  --settle: linear(0, 0.137, 0.407, 0.672, 0.872, 0.993, 1.05, 1.063, 1.054, 1.037, 1.02, 1.008, 1);
+
+  font:
+    14px/1.45 'DM Sans Variable',
+    system-ui,
+    sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+[dir='rtl'] {
+  --way: -1;
+  --onward: -90deg;
+  --end: 0%;
+  --from-start: center right;
+  --from-end: center left;
+}
+
+/* Icons that point along the way. */
+[dir='rtl']
+  :is(.lucide-chevron-left, .lucide-chevron-right, .lucide-arrow-left, .lucide-arrow-right, .lucide-panel-left) {
+  scale: -1 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: 500;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+svg {
+  flex: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Fields show that they are in use by their caret, and lists by being open. */
+input:not([type='checkbox'], [type='radio']):focus-visible,
+.select:focus-visible {
+  outline: 0;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 5px;
+  background: var(--control) content-box;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}

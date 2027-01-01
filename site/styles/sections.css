@@ -1,0 +1,170 @@
+/* Content sections, download band, footer, responsive */
+
+.section {
+  padding: 72px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-head {
+  max-width: 64ch;
+  margin-bottom: 32px;
+}
+
+.section-head p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.bento-3,
+.bento-6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.card-hero {
+  border-color: color-mix(in oklab, var(--go), transparent 45%);
+  background: linear-gradient(var(--go-wash), transparent 140px), var(--surface);
+}
+
+.card h3 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.card p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Trust */
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.guard-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.guard-list li {
+  display: grid;
+  gap: 2px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.guard-list strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.guard-list span {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+/* Download band & footer */
+
+.download-band {
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--accent-wash), transparent 55%, var(--go-wash));
+}
+
+.download-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.download-inner h2 {
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.download-inner p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer nav {
+  display: flex;
+  gap: 18px;
+}
+
+.footer nav a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .bento-3,
+  .bento-6,
+  .trust-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav-links {
+    display: none;
+  }
+  .demo-frame {
+    height: 580px;
+  }
+}
+
+/* Watchbit is made for a desktop, so a phone gets a picture of it. */
+@media (max-width: 700px) {
+  .palette-dots,
+  .topbar .btn-quiet,
+  .demo-bar,
+  .demo-frame {
+    display: none;
+  }
+  .demo-picture {
+    display: block;
+  }
+  .hero {
+    padding-top: 48px;
+  }
+}
